@@ -8,6 +8,8 @@ A free web app (installable PWA) that coaches parents and carers of children age
 
 Stage 1 is a private 4-week test with 5–10 friends. It is NOT a public product yet.
 
+**What success means** (Tim, 6 Dec 2026; full text in `docs/design-rationale.md`): parents and children have a better quality of life, subjectively and objectively in how they deal with their environment. Success is not continued engagement, and the app is allowed to end. The working assumption is that regular practice of the recommended, evidence-based strategies leads there, so practice and use are only intermediate signs. We want to test this with a randomised controlled trial with outside measurement; the stages towards it are in the "Behaviour coach: evidence ladder" document (4 Dec 2026).
+
 Every feature exists for a reason documented in `docs/design-rationale.md`. Don't add features that aren't in that table without asking me.
 
 ## Non-negotiable rules
@@ -18,7 +20,7 @@ Every feature exists for a reason documented in `docs/design-rationale.md`. Don'
 3. **Wellness, not medicine.** Never use the words "ADHD", "diagnosis", "symptoms", "treatment", "therapy" or "disorder" in app text, except on the Help screen and in the welcome line saying what the app is not. No symptom scores, no screening, no outputs that interpret a child's condition.
 4. **Content is data, not code.** All text lives in `content/*.json`. Components render it. Never hard-code user-facing text in components.
 5. **Help is one tap away.** A Help button is visible on every screen and opens `content/safety.json`.
-6. **Never make the parent feel behind or judged.** No streaks, badges, overdue counts, guilt messages or nagging. Missing days is normal. Finishing counts as success.
+6. **Never make the parent feel behind or judged.** No streaks, badges, overdue counts, guilt messages or nagging. Missing days is normal. For the parent, finishing counts as success (the app's own goal is defined above under "What success means").
    Tone: warm and reassuring overall, but everyday rather than forced. Ordinary words like "hard", "didn't work" or "missed a day" are fine where people would naturally say them, as long as the text never judges, never counts what wasn't done, and follows a hard word with normalising or a next step (wording principle 5 in `docs/checkin-tailoring.md`, Tim, 2 Dec 2026).
 7. **Minimal dependencies.** Allowed: Vite, TypeScript, Preact, vite-plugin-pwa, idb-keyval, Vitest. Ask me before adding any other dependency.
 8. **Discreet outside the app.** Anything that leaves the app or shows outside it (calendar entries and their notes, lock-screen alarms, Google Calendar links, file names, anything shared) must look ordinary to an outsider and still be clear to the parent. It bridges two needs: low-friction reminders, which means some text has to leave the phone, and the family's privacy.
@@ -122,3 +124,4 @@ Module 2 has two orders: `example_first` and `explanation_first`. It only matter
 - (2026-12-05) Renamed to LittleSteps (Tim): app name and home-screen name in `content/ui.json`, page title, package name, base path `/littlesteps/`. Calendar titles keep "Coach: " (rule 8). Logged as A9; B1 and B2 updated for the move to the `ensayo-lab` organisation. Repository moving from `elduderino7/behaviour-coach` to `ensayo-lab/littlesteps` (Tim does the transfer on github.com); no testers had installed the old address.
 - (2026-12-05) New LittleSteps icon from Tim's design canvas (direction B): home-screen PNGs on paper with the mark at 80% so Android's mask doesn't clip it, a simpler favicon with a dark variant, manifest and theme colours moved from the old periwinkle to paper. A9 updated.
 - (2026-12-05) Rounds always run on the next 3 days, weekends included: "After school pick-up" and "After homework" became "Late afternoon · 17:00" and "Early evening · 18:30" (`days: any`); plans saved with the school-day rule continue every day from their next round. The `school` rule stays in `src/trial.ts`, unused. Content tests guard both. 107 tests.
+- (2026-12-06) "What success means" written down (Tim): better quality of life for parents and children, subjectively and objectively; not engagement; regular practice of evidence-based strategies is the working assumption, to be tested with an RCT with outside measurement (evidence ladder, 4 Dec 2026). In CLAUDE.md and at the top of `docs/design-rationale.md`. Product brief update for the expert group published as a doc.

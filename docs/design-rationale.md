@@ -4,6 +4,15 @@ Every feature answers a known reason parents drop out of parenting programmes, o
 
 Full review with sources: "Literature review: what makes parenting and behaviour change programmes engaging" (project docs index, item 8).
 
+## What success means
+
+Decided by Tim, 6 Dec 2026. This is the philosophical, high-level goal behind every decision.
+
+- **Success means that parents and children have a better quality of life:** subjectively, in how they feel day to day, and objectively, in how they deal with their environment (home, school, other people).
+- **It does not mean continued engagement.** Time in the app, return visits or completed rounds are never goals in themselves, and the app is allowed to end. Engagement is only a means.
+- **Working assumption:** regularly practising the recommended strategies, which are strongly based on evidence, leads to that outcome. That is why practice sits at the centre of the app, and why use and practice count only as intermediate signs (proxies), never as success.
+- **Testing the assumption:** we want to establish it with a randomised controlled trial with outside measurement (for example teacher ratings or a recorded play task coded by someone who doesn't know the group). The stages towards it are in the "Behaviour coach: evidence ladder" document (4 Dec 2026, kept outside this repository): Level 0 credible by design, 1 usable and acceptable (friend test), 2 signals of change (open pilot), 3 which version works better (alongside), 4 feasibility RCT, 5 definitive RCT. Evidence never comes from personal data in the app, except the explicit opt-in donation; research data is collected separately, with consent, by a research partner.
+
 ## The journey in one line
 
 Welcome → Intake → Your plan → Set up your week (when, who, reminders) → weekly loop [This week: practise and tick → Check-in → Next step + preview + share] → Finished. "Welcome back" catches anyone who drifts away.
@@ -41,7 +50,7 @@ Welcome → Intake → Your plan → Set up your week (when, who, reminders) →
 
 ## What to watch in the friend test
 
-The stages where programmes usually lose people: intake completed → week 1 check-in → module 2 started → days practised per week → programme completed. Plus whether a partner was named and shared with. See docs/interview-guide.md.
+These numbers show whether parents can use the app and fit it into family life (evidence ladder, Level 1). They are not success in the sense above: they are the first links in the chain towards it. The stages where programmes usually lose people: intake completed → week 1 check-in → module 2 started → days practised per week → programme completed. Plus whether a partner was named and shared with. See docs/interview-guide.md.
 
 ## Change log
 
