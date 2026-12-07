@@ -3,8 +3,19 @@ import { experience } from '../content';
 import { BecauseNote, NavList, NavRow, RadioList } from '../components';
 import type { ScreenProps } from '../App';
 import { isAndroid } from '../calendar';
-import { currentPlan, type AppState, type RoundCheckin } from '../state';
-import { daysDone, iso, makePlan, nextRoundDays, roundDays, type PracticePlan } from '../trial';
+import { currentPlan, nextWeekNumber, type AppState, type RoundCheckin } from '../state';
+import {
+  DEFAULT_CHECKIN_WEEKDAY,
+  daysDone,
+  iso,
+  makePlan,
+  nextRoundDays,
+  roundDays,
+  WEEKLY_MIN_DAYS_SAME_SKILL,
+  weeklyRound,
+  type PracticePlan,
+} from '../trial';
+import { trialContent } from '../planText';
 import {
   hardRoundsInARow,
   resultFromTicks,
@@ -27,7 +38,14 @@ export function resultLabel(value: string): string {
   return c.result_options.find((x) => x.value === value)?.label ?? value;
 }
 
-/** The round check-in: how it went, what would make the next round easier, then the next step. */
+type Stage = 'questions' | 'rhythm' | 'next' | 'full';
+
+/**
+ * The round check-in: how it went, what would make the next round easier, then
+ * the next step. After round 2 (3-day rounds) a page of its own asks about the
+ * rhythm first: keep 3-day rounds, move to a weekly rhythm, or pause.
+ * Weekly rounds use the same check-in in weekly wording.
+ */
 export function TrialCheckin({ state, update, go }: ScreenProps) {
   const plan = currentPlan(state);
   const band: Band = state.ageBand ?? '4-9';
@@ -36,10 +54,13 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
   const [result, setResult] = useState<Result>(resultFromTicks(done, total));
   // undefined = not answered yet; null = skipped.
   const [easier, setEasier] = useState<Easier | null | undefined>(undefined);
-  const [offerFull, setOfferFull] = useState(false);
+  const [stage, setStage] = useState<Stage>('questions');
   if (!plan) return null;
 
   const round = plan.round ?? 1;
+  const weekly = plan.rhythm === 'weekly';
+  // Tim, 6 Dec 2026: after the first two rounds, ask whether to move to a weekly rhythm.
+  const askRhythm = round === 2 && !weekly;
   const skill = state.moduleId ?? 'm1_special_time';
   const step =
     easier === undefined
@@ -50,7 +71,10 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
           easier: easier ?? undefined,
           skill,
           hardRoundsInARowWithSkill: hardRoundsInARow(state.roundCheckins ?? [], skill),
+          rhythm: weekly ? 'weekly' : 'rounds',
         });
+  const optionLabel = (o: NextOption) =>
+    (weekly && (c.next_options_weekly as Record<string, string>)[o]) || c.next_options[o];
 
   const record = (choice: NextOption): Partial<AppState> => {
     const entry: RoundCheckin = {
@@ -62,6 +86,7 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
       recommended: step!.recommended,
       choice,
       date: iso(new Date()),
+      ...(weekly ? { rhythm: 'weekly' as const } : {}),
     };
     return {
       trial: { ...plan, checkedIn: true },
@@ -70,16 +95,32 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
     };
   };
 
-  /** Next round: 3 more days at the same time, from today if the time is still ahead. */
-  const nextRound = (choice: NextOption, short: boolean) => {
+  /**
+   * Next round, same time: 3 more days from today if the time is still ahead, or
+   * in the weekly rhythm practice until the next weekly check-in day.
+   */
+  const nextRound = (choice: NextOption, short: boolean, toWeekly = weekly) => {
     const patch = record(choice);
     // Rounds always run on the next 3 days, weekends included (Tim, 5 Dec 2026);
     // plans saved with the old school-day rule continue every day from here.
     const rule = 'any';
-    const next: PracticePlan = {
-      ...makePlan(nextRoundDays(new Date(), rule, plan.time), plan.time, plan.whenLabel, rule),
-      round: round + 1,
-    };
+    let next: PracticePlan;
+    if (toWeekly) {
+      const once = trialContent(state).sessions === 'once_a_week';
+      const weekday = state.checkinWeekday ?? DEFAULT_CHECKIN_WEEKDAY;
+      const { days, checkin } = weeklyRound(new Date(), plan.time, weekday, WEEKLY_MIN_DAYS_SAME_SKILL, once);
+      next = {
+        ...makePlan(days, plan.time, plan.whenLabel, rule, checkin),
+        round: round + 1,
+        rhythm: 'weekly',
+        week: nextWeekNumber({ ...state, ...patch }),
+      };
+    } else {
+      next = {
+        ...makePlan(nextRoundDays(new Date(), rule, plan.time), plan.time, plan.whenLabel, rule),
+        round: round + 1,
+      };
+    }
     if (choice === 'keep_going_shorter') next.variant = 'shorter';
     else if (plan.variant === 'shorter' && easier !== 'ready_more') next.variant = 'shorter';
     if (choice === 'keep_going' && (easier === 'pushback' || easier === 'natural')) next.focus = easier;
@@ -97,7 +138,7 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
         const readyForMore = easier === 'ready_more' || (easier === null && result !== 'none');
         const offer =
           round === 1 && readyForMore && skill === 'm1_special_time' && band === '4-9' && state.short;
-        if (offer) setOfferFull(true);
+        if (offer) setStage('full');
         else nextRound(choice, state.short);
         return;
       }
@@ -120,14 +161,18 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
         go('this_week');
         return;
       case 'rhythm':
-        // The weekly rhythm starts with the weekly check-in (still to build, session 5).
-        update({ ...record(choice), phase: 'weekly' });
-        go('checkin');
+        // The weekly rhythm starts with a skill for the week (src/journey.ts), straight away.
+        update({ ...record(choice), rhythm: 'weekly' });
+        go('pick_strategy');
+        return;
+      case 'rounds':
+        update({ rhythm: 'rounds' });
+        nextRound(choice, state.short, false);
         return;
     }
   };
 
-  if (offerFull) {
+  if (stage === 'full') {
     return (
       <section>
         <h1>{c.full_version_offer}</h1>
@@ -145,14 +190,75 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
       : resultLabel(step.because.value)
     : '';
 
+  const nextList = (options: NextOption[]) =>
+    step && (
+      <>
+        <p class="margin-note">
+          {(weekly && (c.messages_weekly as Record<string, string>)[step.message]) || c.messages[step.message]}
+        </p>
+        <NavList label={c.next_title}>
+          {options.map((o) => (
+            <NavRow
+              key={o}
+              title={optionLabel(o)}
+              tag={o === step.recommended ? c.recommended_label : undefined}
+              extra={o === step.recommended ? <BecauseNote answer={becauseAnswer} /> : undefined}
+              onClick={() => choose(o)}
+            />
+          ))}
+        </NavList>
+      </>
+    );
+
+  if (stage === 'rhythm' && step) {
+    const r = c.rhythm;
+    // A round that went well points to the weekly rhythm; otherwise short rounds keep it light.
+    const weeklyFirst = result === 'all' || easier === 'ready_more';
+    const rows = weeklyFirst ? (['weekly', 'rounds'] as const) : (['rounds', 'weekly'] as const);
+    const because = <BecauseNote answer={easier === 'ready_more' ? easierLabel('ready_more', band) : resultLabel(result)} />;
+    return (
+      <section>
+        <h1>{r.title}</h1>
+        <p class="intro">{r.intro}</p>
+        <NavList label={r.title}>
+          {rows.map((o, i) => (
+            <NavRow
+              key={o}
+              title={r.options[o].label}
+              description={r.options[o].description}
+              tag={i === 0 ? c.recommended_label : undefined}
+              extra={
+                <>
+                  {i === 0 && because}
+                  {o === 'weekly' && <span class="margin-note">{r.weekly_note}</span>}
+                </>
+              }
+              onClick={() => (o === 'weekly' ? choose('rhythm') : setStage('next'))}
+            />
+          ))}
+          <NavRow quiet title={r.options.pause.label} onClick={() => choose('pause')} />
+        </NavList>
+      </section>
+    );
+  }
+
+  if (stage === 'next' && step) {
+    return (
+      <section>
+        <h1>{c.next_title}</h1>
+        {nextList(step.options.filter((o) => o !== 'rhythm' && o !== 'pause'))}
+      </section>
+    );
+  }
+
   return (
     <section>
-      <h1>{round === 2 ? c.round2_title : c.title}</h1>
-      {round === 2 && <p>{c.round2_intro}</p>}
+      <h1>{weekly ? c.title_weekly : round === 2 ? c.round2_title : c.title}</h1>
+      {askRhythm && <p>{c.round2_intro}</p>}
 
       <RadioList
         name="result"
-        legend={c.result_question}
+        legend={weekly ? c.result_question_weekly : c.result_question}
         options={c.result_options}
         value={result}
         onChange={(v) => setResult(v as Result)}
@@ -160,7 +266,7 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
 
       <RadioList
         name="easier"
-        legend={c.easier_question}
+        legend={weekly ? c.easier_question_weekly : c.easier_question}
         options={c.easier_options.map((o) => ({ value: o.value, label: easierLabel(o.value, band) }))}
         value={easier}
         onChange={(v) => setEasier(v as Easier)}
@@ -173,22 +279,19 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
         )}
       </RadioList>
 
-      {step && (
+      {step && askRhythm && (
+        <div class="actions">
+          <button type="button" class="primary" onClick={() => setStage('rhythm')}>
+            {c.continue_button}
+          </button>
+        </div>
+      )}
+      {step && !askRhythm && (
         <div class="group" aria-live="polite">
           <h2>{c.next_title}</h2>
-          <p class="margin-note">{c.messages[step.message]}</p>
-          <NavList label={c.next_title}>
-            {step.options.map((o) => (
-              <NavRow
-                key={o}
-                title={c.next_options[o]}
-                tag={o === step.recommended ? c.recommended_label : undefined}
-                extra={o === step.recommended ? <BecauseNote answer={becauseAnswer} /> : undefined}
-                onClick={() => choose(o)}
-              />
-            ))}
-          </NavList>
+          {nextList(step.options)}
         </div>
-      )}    </section>
+      )}
+    </section>
   );
 }

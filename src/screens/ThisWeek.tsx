@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { experience, fill, modules, ui } from '../content';
+import { bandText, experience, fill, modules, ui } from '../content';
 import { BecauseNote } from '../components';
 import { CalendarIcon, Check } from '../icons';
 import type { ScreenProps } from '../App';
@@ -28,7 +28,7 @@ function RoundMarks({
   onToggle: (day: string) => void;
 }) {
   return (
-    <div class="marks">
+    <div class={days.length > 5 ? 'marks long' : 'marks'}>
       {days.map((d) => {
         const done = ticks.includes(d);
         const isToday = d === today;
@@ -62,7 +62,7 @@ function RoundMarks({
 export function ThisWeek({ state, update, go }: ScreenProps) {
   const module = moduleFor(state);
   const bandId = state.ageBand ?? '4-9';
-  const band = module.bands[bandId];
+  const band = bandText(module, bandId);
   const plan = currentPlan(state);
   const [short, setShort] = useState(state.short);
   const today = iso(new Date());
@@ -80,7 +80,7 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
   // Between rounds: the last round is checked in and no new one is planned (for example after "Pause here").
   const between = !!plan?.checkedIn;
   const checkinDue = !!plan && !between && today >= plan.checkinDate;
-  const weekly = state.phase === 'continue' || state.phase === 'weekly';
+  const weekly = plan?.rhythm === 'weekly';
   // One filled button per screen: the tick steps back when the check-in or the next round is the main action.
   const tickIsPrimary = !checkinDue && !between && !tickedToday;
 
@@ -135,16 +135,20 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
           <h2>{t.between_title}</h2>
           <p>{t.between_body}</p>
           <button type="button" class="primary" onClick={() => go('how')}>
-            {t.between_button}
+            {state.rhythm === 'weekly' ? t.between_button_weekly : t.between_button}
           </button>
         </div>
       )}
 
       {plan && !between && (
         <p class="round-label">
-          {dayIndex >= 0
-            ? fill(t.round_label, { round, day: dayIndex + 1, total: days.length })
-            : fill(t.round_label_short, { round })}
+          {weekly
+            ? dayIndex >= 0
+              ? fill(t.week_label, { week: plan.week ?? 1, day: dayIndex + 1, total: days.length })
+              : fill(t.week_label_short, { week: plan.week ?? 1 })
+            : dayIndex >= 0
+              ? fill(t.round_label, { round, day: dayIndex + 1, total: days.length })
+              : fill(t.round_label_short, { round })}
         </p>
       )}
 
@@ -200,7 +204,7 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
       </div>
 
       {checkinDue ? (
-        <button type="button" class="primary" onClick={() => go(weekly ? 'checkin' : 'trial_checkin')}>
+        <button type="button" class="primary" onClick={() => go('trial_checkin')}>
           {weekly ? t.weekly_checkin_button : t.checkin_button}
         </button>
       ) : (
@@ -208,7 +212,7 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
         !between && (
           <p class="checkin-line">
             <CalendarIcon />
-            {fill(t.checkin_line, { day: ui.weekdays[fromIso(plan.checkinDate).getDay()] })}
+            {fill(weekly ? t.checkin_line_weekly : t.checkin_line, { day: ui.weekdays[fromIso(plan.checkinDate).getDay()] })}
           </p>
         )
       )}

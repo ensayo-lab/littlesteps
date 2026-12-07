@@ -423,6 +423,9 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   text-align: left;
 }
 button.mark { cursor: pointer; }
+/* Weekly rounds (up to 13 days): rows of five, so each mark stays a 48 px tap target. */
+.marks.long { flex-wrap: wrap; row-gap: 12px; }
+.marks.long .mark { flex: 0 0 calc((100% - 4 * 6px) / 5); }
 .mark-bar {
   position: relative;
   display: block;

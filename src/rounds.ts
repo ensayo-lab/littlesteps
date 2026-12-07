@@ -10,13 +10,14 @@ export type NextOption =
   | 'change'
   | 'other_skill'
   | 'rhythm'
+  | 'rounds'
   | 'pause';
 
 /**
- * The weekly check-in isn't built yet (session 5). Until it is, the weekly
- * rhythm isn't offered, so no check-in leads to an unfinished screen.
+ * The weekly rhythm (7 Dec 2026): weekly rounds with the round check-in in weekly
+ * wording. The full weekly check-in (goal, partner, deferred intake) comes later.
  */
-export const WEEKLY_RHYTHM_AVAILABLE = false;
+export const WEEKLY_RHYTHM_AVAILABLE = true;
 export type MessageKey =
   | 'better_time'
   | 'not_started'
@@ -39,6 +40,8 @@ export interface NextStepInput {
   hardRoundsInARowWithSkill: number;
   /** Defaults to WEEKLY_RHYTHM_AVAILABLE. */
   weeklyAvailable?: boolean;
+  /** The rhythm this round ran in. Defaults to 3-day rounds. */
+  rhythm?: 'rounds' | 'weekly';
 }
 
 export interface NextStep {
@@ -67,9 +70,11 @@ function step(
   message: MessageKey,
 ): NextStep {
   const options = [recommended, ...others.filter((o) => o !== recommended)];
-  // From round 2, the weekly rhythm is always offered (never pre-selected unless
-  // recommended), and the parent can pause after finishing a round.
-  if (input.round >= 2 && weekly(input) && !options.includes('rhythm')) options.push('rhythm');
+  // In the weekly rhythm the parent can go back to 3-day rounds. In 3-day rounds,
+  // from round 2 the weekly rhythm is always offered (never pre-selected unless
+  // recommended). From round 2 the parent can pause after finishing a round.
+  if (input.rhythm === 'weekly') options.push('rounds');
+  else if (input.round >= 2 && weekly(input) && !options.includes('rhythm')) options.push('rhythm');
   if (input.round >= 2) options.push('pause');
   const because =
     input.easier !== undefined
@@ -81,7 +86,7 @@ function step(
 const weekly = (input: NextStepInput) => input.weeklyAvailable ?? WEEKLY_RHYTHM_AVAILABLE;
 
 function readyMore(input: NextStepInput, message: MessageKey): NextStep {
-  if (input.round >= 3 && weekly(input)) {
+  if (input.round >= 3 && weekly(input) && input.rhythm !== 'weekly') {
     return step(input, 'rhythm', ['keep_going', 'other_skill', 'change'], message === 'ok' ? 'ok' : 'ready_more_rhythm');
   }
   return step(input, 'keep_going', ['change', 'other_skill'], message);

@@ -62,6 +62,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Risk minimised by:** Reminders are optional ("Not now", no guilt text). Rule 8 discretion for every title and note. The screen's privacy line says entries may sync.
 - **Decided by:** Original kit, made explicit by Tim on 22 Nov 2026 with rule 8.
 - **Review:** Friend test: ask testers whether the entries ever felt exposing.
+- **Update, 7 Dec 2026 (branch, not yet live):** The weekly rhythm adds a daily practice series of up to 13 days and a weekly check-in entry. Same rule 8 checks: every new skill's titles and notes are in `src/discretion.test.ts`, which now also blocks words like "feelings", "upset", "bedtime" and "stickers".
 
 ### A3. No network block in development mode
 
@@ -160,6 +161,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
   - The techniques come from established parent-training programmes (sources in `docs/sources.md`), not invented by AI.
   - No user data is ever shared with an AI: testers' data exists only on their phones.
   - Every change goes through Tim before it's published.
+- **Update, 7 Dec 2026:** The skill order and four new skills (emotion coaching, bedtime routine, weekly family check-in, a kind word to yourself), the reworked "Praise and small rewards" and the weekly texts for rewards and consequences were drafted by Claude from a targeted literature review that Claude also wrote (AI-assisted, not systematic; most figures from abstracts). All of it is marked draft and goes to the psychologist with the rest. The evidence for ages 10–16 is much thinner than for younger children: the teen texts rest mainly on associations, not trials. The claim "praising effort works better than praising talent" was taken out of the teen praise text and needs the reviewer's view before it comes back.
 - **Decided by:** Tim (kit and working style).
 - **Review:** Before the friend launch, ideally a psychologist reviews the modules (session 8 plan). Remove the draft label only after that.
 
@@ -171,6 +173,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Risk minimised by:** Flagged as unchecked at the time. The palette was chosen by Tim by eye, not justified by those claims. The intent-link explanation was confirmed in practice (the links didn't open on Tim's phone).
 - **Decided by:** Claude, 22 Nov 2026.
 - **Review:** Check the sources before citing them anywhere public.
+- **Update, 7 Dec 2026:** The weekly check-in timing cites the "fresh start" effect (Dai, Milkman & Riis 2014) and the general point that motivation drops when a chosen change is postponed, both from memory and not in the literature review. They support a choice (Monday as the default check-in day, start straight away) that Tim can change, not a claim shown to parents.
 
 ### B6. Build tools with known advisories
 

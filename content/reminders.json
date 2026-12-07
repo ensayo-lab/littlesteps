@@ -1,11 +1,12 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "status": "draft",
   "locale": "en",
   "description": "Optional reminders without the app sending anything itself: a calendar file (.ics) built on the phone, or on Android a Google Calendar link the parent taps. The calendar app sends the reminders.",
   "offer_when": [
     "Fast start step 3: round 1, a practice series (3 sessions, 2–5 if changed) + a check-in the day after",
     "Each round check-in that continues: 3 more sessions, starting that same day if the practice time is still ahead, + the next round check-in. The check-in reminder comes 30 minutes before the practice time (Tim, 2 Dec 2026).",
+    "Weekly rhythm (from the round 2 check-in): practice every day (or once a week for skills marked so) until the weekly check-in day, Monday unless the parent picks another. A new skill gets at least 7 days before its first weekly check-in, the same skill at least 5. The weekly check-in reminder comes 30 minutes before the practice time.",
     "Any time from Settings"
   ],
   "events": {
@@ -25,7 +26,8 @@
       "title": "Coach: weekly check-in (5 min)",
       "notes": "Open the coach app and tap \"Weekly check-in\".",
       "duration_minutes": 5,
-      "alarm_minutes_before": 0
+      "alarm_minutes_before": 0,
+      "minutes_before_practice": 30
     }
   },
   "privacy_note": "Calendar entries are written so they look ordinary to anyone else who sees them: they say \"Coach\" and a short activity, never anything about your child, your family or your answers. They may sync to your calendar provider (for example Google or Apple).",

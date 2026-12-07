@@ -1,6 +1,7 @@
 {
   "version": "0.3.0",
-  "status": "draft",
+  "status": "superseded",
+  "superseded_note": "Superseded on 7 Dec 2026 by the journey rules in src/journey.ts (suggestSkills): evidence order, three suggestions per rhythm, cohesion. Kept for its weekly_adaptation and personal_defaults text until the weekly check-in is built.",
   "programme_length_weeks": 4,
   "description": "Rules that turn intake answers into a 4-module plan. Implement as a pure function plan(answers) -> { modules: string[], reasons: Record<string,string> } with unit tests for every rule.",
   "rules": [

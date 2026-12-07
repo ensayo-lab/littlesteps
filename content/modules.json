@@ -1,17 +1,22 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "draft",
   "locale": "en",
-  "review_note": "DRAFT written from the common components of evidence-based parent training (see docs/sources.md). Must be reviewed by a psychologist before any use beyond the private friend test.",
+  "review_note": "DRAFT written from the common components of evidence-based parent training (see docs/sources.md), updated on 7 Dec 2026 from the literature review 'LittleSteps: evidence check of current content and strategies to add'. Must be reviewed by a psychologist before any use beyond the private friend test. The evidence for ages 10-16 is much thinner than for younger children.",
   "footer_every_module": "Hitting, shouting and shaming make behaviour harder over time, even when they seem to work in the moment. If you're struggling, tap Help. You don't have to do this alone.",
   "modules": [
     {
       "id": "m1_special_time",
+      "rhythm": "short",
+      "ages": [
+        "4-9",
+        "10-16"
+      ],
       "title": "Special time",
       "summary": "A few minutes a day where your child gets your full, friendly attention.",
       "teaser": "A few minutes a day of relaxed, child-led time together.",
-      "fit": "A good first step for most families, especially when days are full of 'no' and 'stop'.",
-      "how_it_works": "Attention is the strongest reward a child gets. Regular warm attention that doesn't depend on behaviour reduces the need to get attention through misbehaviour, and makes your child more willing to cooperate when you ask for something.",
+      "fit": "Good if days are full of 'no' and 'stop'. It makes praise and rewards work better.",
+      "how_it_works": "Attention is a strong reward for children. Regular warm attention that doesn't depend on behaviour reduces the need to get attention through misbehaviour, and makes your child more willing to cooperate when you ask for something. It's the groundwork that makes praise and rewards work.",
       "bands": {
         "4-9": {
           "why": "Children who often hear 'no' and 'stop' can start to feel they're always in trouble. A few minutes a day of relaxed attention refills that account. It makes your child more willing to listen later, and it's the skill that proven parenting programmes teach first.",
@@ -86,11 +91,16 @@
     },
     {
       "id": "m2_praise",
-      "title": "Specific praise",
-      "summary": "Catch your child doing something right, and say exactly what it was.",
-      "teaser": "Catching your child doing something right, and saying exactly what it was.",
-      "fit": "Good if your days are full and you want something to do in passing. It takes no extra time.",
-      "how_it_works": "Behaviour followed by something pleasant becomes more likely; psychologists call this reinforcement. Specific praise is a quick, free reinforcer, and naming the behaviour tells your child exactly what to repeat.",
+      "rhythm": "short",
+      "ages": [
+        "4-9",
+        "10-16"
+      ],
+      "title": "Praise and small rewards",
+      "summary": "Say exactly what went right, and link one everyday task to a small reward: 'when..., then...'.",
+      "teaser": "Saying what went right, plus one small 'when..., then...' reward a day.",
+      "fit": "Good if you want something quick that fits into everyday tasks, like getting dressed or getting ready for bed.",
+      "how_it_works": "Behaviour followed by something pleasant becomes more likely; psychologists call this reinforcement. Across many studies of parenting programmes, praise together with small rewards is one of the parts most clearly linked to better behaviour. Saying what the behaviour was tells your child what to repeat.",
       "variant_test": {
         "id": "m2_order",
         "variants": [
@@ -101,73 +111,81 @@
       },
       "bands": {
         "4-9": {
-          "why": "Children repeat what gets attention. When most of our attention goes to problems, children learn that problems get noticed. Specific praise turns the spotlight around. Naming the exact behaviour ('you shared') teaches far more than 'good boy' or 'good girl'. A useful rule of thumb is five praises for every correction.",
-          "example": "Instead of 'Good job!', try: 'You put your shoes on the first time I asked. That helped us leave on time. Thank you!'",
+          "why": "Children repeat what pays off for them. A few warm words straight after something goes right tell your child what to repeat. A small everyday reward, agreed as 'when..., then...', makes it even more worth doing again. Both work best straight away.",
+          "example": "Before bed you say: 'When your teeth are brushed, then we'll read your story.' When they're done: 'You brushed them straight away. Story time!'",
           "exercise": [
-            "Pick one or two behaviours you'd like to see more of, like getting dressed, playing gently or starting homework.",
-            "Watch for small moments when they happen, even partly.",
-            "Praise right away: say exactly what they did, and why it helped.",
-            "Aim for at least five specific praises a day. Count them for one day if it helps."
+            "Pick one everyday task you'd like to see more of, like getting dressed or tidying toys.",
+            "Say it as a deal before it starts: 'When you've..., then we...'.",
+            "Pick a small reward that's part of the day anyway: a story, a game, choosing the music.",
+            "Straight after, say what they did and give the reward. No 'but'.",
+            "Through the day, catch other small things that go right and say what they were."
           ],
-          "short_exercise": "Each day, give one specific praise: say exactly what your child did.",
+          "short_exercise": "Once a day, make one 'when..., then...' deal with a small reward. When it's done, say what they did.",
           "when_it_doesnt_work": [
-            "If it feels forced, start with small things that already go right.",
-            "Leave out 'but' ('You tidied up, but...'). It cancels the praise.",
-            "Some children get embarrassed. Try a smile, a thumbs up or a note."
+            "If they don't do it, no reward this time and no lecture. Try again tomorrow.",
+            "Keep the reward small and quick. Big rewards are hard to keep up.",
+            "If praise feels forced, start with small things that already go right.",
+            "A tip some parents like: aim for more praise than corrections in a day."
           ]
         },
         "10-16": {
-          "why": "Teenagers often hear about what's going wrong: from school, parents and themselves. Noticing effort and good choices, specifically and without a lecture, builds confidence and makes them more open to you. Praising effort ('you kept going') works better than praising talent ('you're so clever').",
-          "example": "'I noticed you started your homework without me asking. That's really mature.' Then leave it there, with no 'now if only you'd also...'.",
+          "why": "Teenagers hear a lot about what's going wrong. Noticing what they did well, briefly and specifically, tells them what you value. Linking a small privilege to a task ('when..., then...') is fairer and calmer than arguing about it each time.",
+          "example": "You say: 'When the dishwasher's emptied, then I'll give you the lift to Sam's.' Afterwards: 'Thanks for doing that without a reminder.'",
           "exercise": [
-            "Each day this week, notice at least two things your teen does well, however small.",
-            "Tell them specifically and briefly, ideally in private.",
-            "Praise effort and choices, not just results.",
-            "Notice how they react, without expecting a big response."
+            "Pick one everyday responsibility you'd like to see more of.",
+            "Agree a small 'when you've..., then you can...' with something they already want that day.",
+            "When it's done, say briefly what they did, and keep your side straight away.",
+            "Through the week, notice other things they do well and tell them in one sentence, ideally in private.",
+            "Name the effort or choice, not just the result."
           ],
-          "short_exercise": "Each day, notice one thing your teen did well and tell them in one sentence.",
+          "short_exercise": "Once a day, link one small privilege to one task: 'when..., then...'. Afterwards, say in one sentence what they did well.",
           "when_it_doesnt_work": [
             "If they roll their eyes, keep it short and keep going. It often lands more than it shows.",
-            "A message or note can feel easier for some teens than face to face.",
+            "If they don't do their part, no privilege this time and no lecture. The deal stands tomorrow.",
             "Don't praise in front of friends unless you know they like it."
           ]
         }
       },
       "trial": {
         "4-9": {
-          "question": "When is a good moment to catch your child doing something right?",
+          "question": "When could you make one 'when..., then...' deal?",
           "minutes": 5,
-          "event_title": "Coach: catch one good moment",
-          "event_notes": "Watch for something done well, even partly. Say exactly what it was, right away.",
+          "event_title": "Coach: one when-then deal",
+          "event_notes": "One deal: 'When..., then...' with a small everyday treat. Straight after, say what was done and keep your side.",
           "shorter": {
             "minutes": 1,
             "event_title": "Coach: one good word",
             "event_notes": "Say one specific good thing you noticed. One sentence is enough."
           },
-          "preview": "Watch for one moment when your child does something right, even partly. Say exactly what they did, right away.",
-          "why_short": "Children repeat what gets attention. Naming the exact thing they did teaches far more than 'good job'.",
-          "when_hint": "Pick a time you're usually together and things often go fairly smoothly. The reminder is your cue to start watching.",
-          "first_time": "Pick one or two things you'd like to see more of, like getting dressed or playing gently."
+          "preview": "Once a day, one small deal: 'When your teeth are brushed, then we'll read your story.' When it's done, say what they did and keep your side straight away.",
+          "why_short": "Children repeat what pays off. Praise plus a small, quick reward is the part of parenting programmes with the strongest evidence.",
+          "when_hint": "Pick a time with an everyday task in it, like getting dressed, tidying up or getting ready for bed.",
+          "first_time": "Pick one task and one small reward that's part of the day anyway: a story, a game, choosing the music."
         },
         "10-16": {
-          "question": "When is a good moment to notice something your teen does well?",
+          "question": "When could you make one 'when..., then...' deal with your teen?",
           "minutes": 5,
-          "event_title": "Coach: notice one good thing",
-          "event_notes": "Name one specific thing they did well, in one sentence. Then leave it there.",
+          "event_title": "Coach: one when-then deal",
+          "event_notes": "One deal: 'When..., then...' with something already wanted that day. Afterwards, one sentence on what was done well.",
           "shorter": {
             "minutes": 1,
             "event_title": "Coach: one good word",
             "event_notes": "Say one specific good thing you noticed. One sentence is enough."
           },
-          "preview": "Notice one thing your teen does well and tell them in one sentence. Then leave it there, with no 'but'.",
-          "why_short": "Teens hear a lot about what's going wrong. Noticing effort, briefly, builds confidence and makes them more open to you.",
-          "when_hint": "Pick a time you're usually around each other. The reminder is your cue to look for something.",
-          "first_time": "Think of one effort or choice of theirs you'd like to see more of."
+          "preview": "Once a day, link one small privilege to one task: 'When the dishwasher's emptied, then I'll give you the lift.' Afterwards, one sentence on what they did well.",
+          "why_short": "Teens respond to fair deals. Praise plus a small, quick reward is the part of parenting programmes with the strongest evidence.",
+          "when_hint": "Pick a time when there's usually a task to do and something they want next.",
+          "first_time": "Think of one task and one thing they already want that day: screen time, a lift, choosing dinner."
         }
       }
     },
     {
       "id": "m3_instructions_routines",
+      "rhythm": "support",
+      "ages": [
+        "4-9",
+        "10-16"
+      ],
       "title": "Clear instructions and routines",
       "summary": "Make it easier to follow through: one clear step at a time, and predictable routines.",
       "teaser": "Instructions that are easier to follow, and one routine that runs itself.",
@@ -211,10 +229,15 @@
     },
     {
       "id": "m4_rewards_consistency",
+      "rhythm": "weekly",
+      "ages": [
+        "4-9",
+        "10-16"
+      ],
       "title": "Rewards and consistency",
       "summary": "Make good behaviour pay off, and respond the same way each time.",
-      "teaser": "Making good behaviour pay off, the same way every time.",
-      "how_it_works": "Some children are moved less by distant rewards ('you'll be glad later') and need encouragement that is frequent and immediate. A chart or deal makes the reward visible and quick. Consistency makes the rule predictable, so testing it stops paying off.",
+      "teaser": "A points chart or a fair deal, used the same way all week.",
+      "how_it_works": "Some children are moved less by distant rewards ('you'll be glad later') and need encouragement that is frequent and immediate. A chart or deal makes the reward visible and quick. Consistency makes the rule predictable, so testing it stops paying off. Praise plus rewards, used the same way every time, is among the best-supported parts of parenting programmes.",
       "bands": {
         "4-9": {
           "why": "Some children need more frequent and more immediate encouragement than others to keep going with things they find hard. A simple point or sticker chart makes progress visible and rewarding. It works best when every adult involved uses it the same way, every time.",
@@ -250,10 +273,48 @@
           ],
           "co_parent_step": "If another adult is involved, agree the deal with them first so you're consistent."
         }
+      },
+      "fit": "Good if you're ready to set something up for a week. It builds on praise and small rewards.",
+      "trial": {
+        "4-9": {
+          "question": "When could you look at the chart together each day?",
+          "minutes": 5,
+          "event_title": "Coach: points chart",
+          "event_notes": "A point straight away each time, with a few words on what was done. Make the first ones easy. Look at the chart together.",
+          "shorter": {
+            "minutes": 2,
+            "event_title": "Coach: one point",
+            "event_notes": "One point straight away for the one thing on the chart."
+          },
+          "preview": "Make a simple chart together for one or two things, like getting into pyjamas when asked. A point or sticker straight away each time, with a few words on what they did. A few points add up to a small reward.",
+          "why_short": "Praise plus rewards is the part of parenting programmes with the strongest evidence. A chart makes it visible, and using it the same way every day makes it work.",
+          "when_hint": "Pick a time when the chart's task usually happens, or when you're together to look at it.",
+          "first_time": "Make the chart together at a calm moment and let your child decorate it. Agree the reward before you start."
+        },
+        "10-16": {
+          "question": "When could you keep your deal each day?",
+          "minutes": 5,
+          "event_title": "Coach: our deal",
+          "event_notes": "Keep the agreed deal the same way every day, without a lecture. Notice when the other side is kept.",
+          "shorter": {
+            "minutes": 2,
+            "event_title": "Coach: our deal",
+            "event_notes": "Keep the agreed deal today. One sentence, no lecture."
+          },
+          "preview": "Agree one 'when you..., then you can...' deal for the week together and write it down. Apply it the same way every day, without lectures. Look at it together at the weekly check-in.",
+          "why_short": "Teens respond well to fair deals they helped make. Rewards used the same way every time are among the best-supported parts of parenting programmes.",
+          "when_hint": "Pick a time when the deal usually comes up, like after school or before screen time.",
+          "first_time": "Sit down together at a calm moment and write the deal down. Agree it with any other adult involved first."
+        }
       }
     },
     {
       "id": "m5_calm_consequences",
+      "rhythm": "weekly",
+      "ages": [
+        "4-9",
+        "10-16"
+      ],
       "title": "Calm consequences",
       "summary": "Respond to misbehaviour briefly and calmly, so it doesn't take over.",
       "teaser": "Short, calm responses that stop misbehaviour taking over.",
@@ -273,7 +334,7 @@
           "when_it_doesnt_work": [
             "Ignored behaviour often gets worse for a few days before it improves. That's a sign it's working. Stay steady.",
             "Never ignore anything dangerous.",
-            "If you feel too angry to stay calm, use your own pause first (module 'Staying calm yourself')."
+            "If you feel too angry to stay calm, use your own pause first ('Staying calm yourself')."
           ]
         },
         "10-16": {
@@ -292,14 +353,53 @@
             "Keep up special time. The relationship is what makes consequences work."
           ]
         }
+      },
+      "fit": "Good once praise and rewards are going. For the small stuff and the few serious moments.",
+      "trial": {
+        "4-9": {
+          "question": "When do tricky moments usually come up?",
+          "minutes": 5,
+          "event_title": "Coach: look away, look back",
+          "event_notes": "Small stuff: look away and say nothing. The moment it stops, turn back warmly. For the one or two big ones, the short quiet-spot plan. No lecture afterwards.",
+          "shorter": {
+            "minutes": 1,
+            "event_title": "Coach: look away, look back",
+            "event_notes": "Small stuff: look away. The moment it stops, turn back warmly."
+          },
+          "preview": "Pick one small behaviour, like whining, and calmly look away every time. The moment it stops, give your attention back. For one or two serious ones, like hitting, a short time-out you've explained beforehand.",
+          "why_short": "A big reaction can keep small behaviours going. Planned ignoring and brief time-out are among the best-supported parts of parenting programmes, as long as there's plenty of warm attention the rest of the time.",
+          "when_hint": "Pick a time when the small stuff often happens. The reminder is your cue to stay steady.",
+          "first_time": "At a calm moment, explain the plan to your child. Expect a few harder days at first: that usually means it is starting to work."
+        },
+        "10-16": {
+          "question": "When do disagreements about rules usually come up?",
+          "minutes": 5,
+          "event_title": "Coach: as agreed",
+          "event_notes": "If an agreed rule is broken: the agreed step, in one short sentence. Then a clean slate.",
+          "shorter": {
+            "minutes": 1,
+            "event_title": "Coach: as agreed",
+            "event_notes": "The agreed step, in one short sentence. Then a clean slate."
+          },
+          "preview": "For one rule you already have, agree the consequence with your teen in advance. If the rule is broken, apply it briefly and without shouting, then give a clean slate.",
+          "why_short": "Consequences agreed in advance, short and linked to the rule, are seen as fair. They work best alongside plenty of positive time together.",
+          "when_hint": "Pick a time when the rule usually matters, like coming home or screen time.",
+          "first_time": "Pick a calm moment to agree the rule and the consequence together. Keep it short: a day, not a month."
+        }
       }
     },
     {
       "id": "m6_staying_calm",
+      "rhythm": "short",
+      "ages": [
+        "4-9",
+        "10-16"
+      ],
+      "for_parent": true,
       "title": "Staying calm yourself",
       "summary": "Tools for the heated moments, and for looking after yourself.",
       "teaser": "A simple pause for heated moments, and a bit of care for yourself.",
-      "fit": "Good if heated moments are the hardest part right now. You practise on your own, no child needed.",
+      "fit": "Good if heated moments are the hardest part right now. This one is for you: you practise on your own, no child needed.",
       "how_it_works": "When we're angry, the thinking part of the brain gets less say and we react on autopilot. A short pause gives it time to catch up. Children also copy how we handle strong feelings, so your calm helps them learn theirs.",
       "bands": {
         "4-9": {
@@ -369,6 +469,265 @@
           "first_time": "Think of one moment that often gets heated. That's where the pause will help later."
         }
       }
+    },
+    {
+      "id": "m7_emotion_coaching",
+      "rhythm": "short",
+      "ages": [
+        "4-9",
+        "10-16"
+      ],
+      "title": "Emotion coaching",
+      "summary": "When your child is upset, name the feeling first, then deal with the problem.",
+      "teaser": "When feelings run high: name the feeling first, then solve the problem.",
+      "fit": "Good if upsets and big feelings take up a lot of the day.",
+      "how_it_works": "Feelings that are named and understood settle faster. When a parent names the feeling and stays with it, children slowly learn to recognise and handle their feelings themselves. Limits still apply: understanding the feeling doesn't mean allowing the behaviour.",
+      "bands": {
+        "4-9": {
+          "why": "Children's feelings can be big and fast, and they don't yet have the words for them. When you name the feeling ('you're really disappointed'), your child feels understood, settles sooner, and slowly learns to do it themselves. Programmes that teach this have been linked to fewer behaviour problems.",
+          "example": "Your child bursts into tears because playtime is over. You kneel down and say: 'You're really disappointed. You were having so much fun. It's still time to go, and we can play again tomorrow.'",
+          "exercise": [
+            "Once a day, when your child is upset, pause before fixing or correcting.",
+            "Name the feeling you see: 'You're cross', 'You're sad', 'That was scary'.",
+            "Show you understand: 'That makes sense.'",
+            "Then set the limit or solve the problem together.",
+            "Small upsets are the best practice. Big ones can wait until it feels easier."
+          ],
+          "short_exercise": "Once a day, when your child is upset, name the feeling before anything else.",
+          "when_it_doesnt_work": [
+            "If they shout 'I'm not sad!', that's fine. Try another word, or just say 'That's hard.'",
+            "If you're too upset yourself, take your pause first and come back.",
+            "Naming the feeling doesn't mean giving in. The limit stays."
+          ]
+        },
+        "10-16": {
+          "why": "Teenagers often hide feelings or show them as anger. When you name what you see without judging or fixing, they feel taken seriously, and they're more likely to talk to you next time. Advice lands better once a teen feels understood.",
+          "example": "Your teen comes home and drops their bag with a bang. You say: 'Looks like today was rough. Want to tell me, or shall I leave you be for a bit?'",
+          "exercise": [
+            "Once a day, when your teen seems upset, name what you see before giving advice.",
+            "Keep it short and tentative: 'Sounds like that was really unfair.'",
+            "Listen more than you talk. Ask if they want ideas before giving any.",
+            "If a rule is involved, it still stands. Say both: 'I get it, and the rule stays.'"
+          ],
+          "short_exercise": "Once a day, when your teen seems upset, name what you see before giving advice.",
+          "when_it_doesnt_work": [
+            "If they say 'whatever', leave the door open: 'I'm around if you want to talk.'",
+            "Side by side works better than face to face: in the car, cooking, walking.",
+            "If you're too upset yourself, take your pause first and come back."
+          ]
+        }
+      },
+      "trial": {
+        "4-9": {
+          "question": "When are upsets most likely to come up?",
+          "minutes": 5,
+          "event_title": "Coach: name it first",
+          "event_notes": "Before fixing anything, say what you see. Show you get it. Then sort out the problem together.",
+          "shorter": {
+            "minutes": 1,
+            "event_title": "Coach: name it first",
+            "event_notes": "Before fixing anything, say what you see."
+          },
+          "preview": "Once a day, when your child is upset, name the feeling first ('You're really disappointed'), show you understand, then set the limit or solve the problem together.",
+          "why_short": "Feelings that are named settle faster, and children slowly learn to handle them. Programmes teaching this are linked to fewer behaviour problems.",
+          "when_hint": "Pick a time when upsets often happen, like leaving the park or the end of screen time. The reminder is your cue to listen first.",
+          "first_time": "Think of two or three feeling words that fit your child: cross, sad, worried, disappointed."
+        },
+        "10-16": {
+          "question": "When are tense moments most likely with your teen?",
+          "minutes": 5,
+          "event_title": "Coach: name it first",
+          "event_notes": "Before fixing anything, say what you see. Listen. Ideas only if wanted.",
+          "shorter": {
+            "minutes": 1,
+            "event_title": "Coach: name it first",
+            "event_notes": "Before fixing anything, say what you see."
+          },
+          "preview": "Once a day, when your teen seems upset, name what you see first ('Sounds like that was unfair'), listen, and only then offer ideas, if they want them.",
+          "why_short": "Teens who feel understood talk more and argue less. Programmes teaching this are linked to fewer behaviour problems, though the evidence for teens is thinner.",
+          "when_hint": "Pick a time when tense moments often come up, like after school or at dinner.",
+          "first_time": "Decide on one short sentence to start with, like 'Sounds like today was rough.'"
+        }
+      }
+    },
+    {
+      "id": "m8_bedtime_routine",
+      "rhythm": "weekly",
+      "ages": [
+        "4-9"
+      ],
+      "title": "Bedtime routine",
+      "summary": "The same short steps at the same time every night.",
+      "teaser": "The same few steps, in the same order, at the same time every night.",
+      "fit": "Good if evenings and bedtime are a daily struggle. It takes a week or two to settle.",
+      "how_it_works": "Routines turn daily decisions into habits nobody has to argue about. A predictable bedtime sequence helps a child wind down for sleep, and better sleep makes the next day easier for everyone.",
+      "bands": {
+        "4-9": {
+          "why": "Tired children find everything harder, and so do tired parents. Studies of bedtime routines in young children found fewer sleep problems, and parents slept better too. The routine does the reminding, so there's less to argue about.",
+          "example": "At half past seven you say it's bath time. Then the same steps every night: bath, pyjamas, teeth, one story, lights out. You point to the chart and ask: 'What comes next?'",
+          "exercise": [
+            "Pick a fixed time for the routine to start, about 30 to 45 minutes before lights out.",
+            "Choose 3 to 5 quiet steps, like bath, pyjamas, teeth, one story, lights out.",
+            "Draw or print them as picture steps and put them where they happen.",
+            "Do them in the same order every night, and praise each step.",
+            "Keep screens out of the last half hour."
+          ],
+          "short_exercise": "Start bedtime at the same time each night, with the same 3 steps in the same order.",
+          "when_it_doesnt_work": [
+            "Expect a week or two before it feels normal. Most routines get easier after the first few nights.",
+            "If there are too many steps, cut them down. Short and done beats long and fought over.",
+            "If another adult does bedtime some nights, show them the chart."
+          ]
+        }
+      },
+      "trial": {
+        "4-9": {
+          "question": "When should the bedtime routine start?",
+          "minutes": 30,
+          "event_title": "Coach: same evening steps",
+          "event_notes": "Same steps, same order, same time. Point to the next step and say what went well.",
+          "shorter": {
+            "minutes": 15,
+            "event_title": "Coach: three evening steps",
+            "event_notes": "Just three steps tonight, in the same order as always."
+          },
+          "preview": "Start bedtime at the same time each night, with the same few steps in the same order: bath, pyjamas, teeth, story, lights out.",
+          "why_short": "A predictable routine helps children wind down, and studies found fewer sleep problems. It takes a week or two to settle, which is why it fits a weekly rhythm.",
+          "when_hint": "Pick the time the routine should start, about 30 to 45 minutes before lights out.",
+          "first_time": "Make the picture steps together and put them where they happen."
+        }
+      }
+    },
+    {
+      "id": "m9_family_checkin",
+      "rhythm": "weekly",
+      "ages": [
+        "10-16"
+      ],
+      "title": "Weekly family check-in",
+      "summary": "15 minutes a week to look back together and agree one thing.",
+      "teaser": "15 minutes a week: what went well, one agreement, one wish each.",
+      "fit": "Good if you want fewer daily arguments and more talking. Your teen gets a real say.",
+      "how_it_works": "Teens accept rules more when they had a say in them. A short, regular talk gives them that say, and lets you know what's going on through talking rather than checking up.",
+      "bands": {
+        "10-16": {
+          "why": "Knowing what's going on in your teen's life matters, but checking up tends to backfire. A short weekly talk at a set time keeps you in the loop and gives your teen a real say. Programmes that build positive family time have been linked to better outcomes for teens, though the evidence is still thin.",
+          "example": "Sunday after dinner, 15 minutes. You start with what went well this week, then look at one agreement together. You end with: 'Anything you'd like from me this week?'",
+          "exercise": [
+            "Pick a set time each week, ideally after a meal or on a walk.",
+            "Start with what went well, for each of you.",
+            "Look at one agreement: keep it, or change it together.",
+            "Ask: 'What's one thing you'd like from me this week?'",
+            "Keep it to 15 minutes and end on time."
+          ],
+          "short_exercise": "Once this week, spend 10 minutes together on what went well and one agreement.",
+          "when_it_doesnt_work": [
+            "If they won't sit down, try it in the car or on a walk.",
+            "If it turns into an argument, end kindly and try again next week.",
+            "Keep it short. A talk that ends on time is more likely to happen again."
+          ]
+        }
+      },
+      "trial": {
+        "10-16": {
+          "question": "When could you have a 15-minute talk each week?",
+          "minutes": 15,
+          "sessions": "once_a_week",
+          "event_title": "Coach: 15 min weekly talk",
+          "event_notes": "What went well, one agreement to keep or change, one wish each. 15 minutes, end on time.",
+          "shorter": {
+            "minutes": 10,
+            "event_title": "Coach: 10 min weekly talk",
+            "event_notes": "What went well, and one agreement. 10 minutes."
+          },
+          "preview": "Once a week, 15 minutes together: what went well, one agreement to keep or change, and one thing each of you would like.",
+          "why_short": "Teens accept rules more when they had a say. A regular talk keeps you in the loop without checking up. The evidence for teens is still thin.",
+          "when_hint": "Pick a time you're usually both at home and not rushed, like after a weekend meal.",
+          "first_time": "Tell your teen what it is for and how long it takes, and let them pick the snack or the place."
+        }
+      }
+    },
+    {
+      "id": "m10_self_compassion",
+      "rhythm": "short",
+      "ages": [
+        "4-9",
+        "10-16"
+      ],
+      "for_parent": true,
+      "title": "A kind word to yourself",
+      "summary": "One minute: notice it's hard, remember you're not alone, and say one kind sentence to yourself.",
+      "teaser": "One quiet minute a day of kindness towards yourself.",
+      "fit": "A good next step after the pause, especially on days when you're hard on yourself. This one is for you.",
+      "how_it_works": "Most parents are much harder on themselves than on anyone else. Treating yourself as you'd treat a friend lowers stress and makes it easier to stay patient. Small studies of parents found less stress and low mood.",
+      "bands": {
+        "4-9": {
+          "why": "Parenting is hard, and most parents feel they're getting it wrong at times. A short moment of kindness towards yourself isn't letting yourself off: it makes it easier to stay patient and try again. This one is for you.",
+          "example": "After a hard morning you sit in the car for a minute. You notice it's really hard right now, and that lots of parents feel like this. Then you say to yourself: 'I'm doing my best, and I can try again this afternoon.'",
+          "exercise": [
+            "Once a day, take one minute somewhere quiet.",
+            "Notice: 'This is hard right now.'",
+            "Remember: 'Lots of parents feel this way.'",
+            "Say one kind sentence to yourself, as you would to a friend.",
+            "If it feels odd, that's normal. Keep it short."
+          ],
+          "short_exercise": "Once a day, one minute: notice it's hard, remember you're not alone, and say one kind sentence to yourself.",
+          "when_it_doesnt_work": [
+            "If the kind sentence feels false, try 'I'm doing what I can today.'",
+            "Pair it with the slow breaths from the pause if that helps.",
+            "If you often feel hopeless or overwhelmed, tap Help. You don't have to do this alone."
+          ]
+        },
+        "10-16": {
+          "why": "Parenting is hard, and most parents feel they're getting it wrong at times. A short moment of kindness towards yourself isn't letting yourself off: it makes it easier to stay patient and try again. This one is for you.",
+          "example": "After a hard morning you sit in the car for a minute. You notice it's really hard right now, and that lots of parents feel like this. Then you say to yourself: 'I'm doing my best, and I can try again this afternoon.'",
+          "exercise": [
+            "Once a day, take one minute somewhere quiet.",
+            "Notice: 'This is hard right now.'",
+            "Remember: 'Lots of parents feel this way.'",
+            "Say one kind sentence to yourself, as you would to a friend.",
+            "If it feels odd, that's normal. Keep it short."
+          ],
+          "short_exercise": "Once a day, one minute: notice it's hard, remember you're not alone, and say one kind sentence to yourself.",
+          "when_it_doesnt_work": [
+            "If the kind sentence feels false, try 'I'm doing what I can today.'",
+            "Pair it with the slow breaths from the pause if that helps.",
+            "If you often feel hopeless or overwhelmed, tap Help. You don't have to do this alone."
+          ]
+        }
+      },
+      "trial": {
+        "4-9": {
+          "question": "When could you take one quiet minute for yourself?",
+          "minutes": 1,
+          "event_title": "Coach: 1 min kind word",
+          "event_notes": "Notice it's hard. Remember lots of people feel this way. Say one kind sentence to yourself.",
+          "shorter": {
+            "minutes": 1,
+            "event_title": "Coach: one kind sentence",
+            "event_notes": "One kind sentence to yourself. That's the whole practice."
+          },
+          "preview": "One minute a day: notice it's hard, remember lots of parents feel this way, and say one kind sentence to yourself.",
+          "why_short": "Being kind to yourself lowers stress and makes it easier to stay patient. Small studies of parents found less stress and low mood.",
+          "when_hint": "Pick a moment that's usually quiet for you, or right after a time that's often hard.",
+          "first_time": "Think of what you'd say to a friend in your place. That's your sentence."
+        },
+        "10-16": {
+          "question": "When could you take one quiet minute for yourself?",
+          "minutes": 1,
+          "event_title": "Coach: 1 min kind word",
+          "event_notes": "Notice it's hard. Remember lots of people feel this way. Say one kind sentence to yourself.",
+          "shorter": {
+            "minutes": 1,
+            "event_title": "Coach: one kind sentence",
+            "event_notes": "One kind sentence to yourself. That's the whole practice."
+          },
+          "preview": "One minute a day: notice it's hard, remember lots of parents feel this way, and say one kind sentence to yourself.",
+          "why_short": "Being kind to yourself lowers stress and makes it easier to stay patient. Small studies of parents found less stress and low mood.",
+          "when_hint": "Pick a moment that's usually quiet for you, or right after a time that's often hard.",
+          "first_time": "Think of what you'd say to a friend in your place. That's your sentence."
+        }
+      }
     }
   ],
   "display_modes": {
@@ -383,5 +742,6 @@
     "Warm and reassuring overall, but everyday: words like 'hard' or 'didn't work' are fine where people would naturally say them, followed by normalising or a next step (CLAUDE.md rule 6).",
     "No medical words (see CLAUDE.md rule 3)."
   ],
-  "calendar_text_rule": "Rule 8 in CLAUDE.md: event titles and notes must look ordinary to anyone else who sees them (lock screen, shared calendar, calendar provider) and still be clear to the parent. No words about children, family, behaviour, parenting, emotions or health. Checked by src/discretion.test.ts."
+  "calendar_text_rule": "Rule 8 in CLAUDE.md: event titles and notes must look ordinary to anyone else who sees them (lock screen, shared calendar, calendar provider) and still be clear to the parent. No words about children, family, behaviour, parenting, emotions or health. Checked by src/discretion.test.ts.",
+  "rhythm_note": "rhythm: 'short' skills fit 3-day rounds (under 10 minutes, daily, no set-up or other adult, harmless to try briefly); 'weekly' skills need set-up or other adults, take a week or two to settle or get worse before better; 'support' skills are not suggested by the journey (src/journey.ts). ages: the age bands the skill is written for. for_parent: practised by the parent alone. trial.sessions 'once_a_week': one session a week instead of every day."
 }

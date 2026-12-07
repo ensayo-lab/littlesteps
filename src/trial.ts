@@ -26,6 +26,10 @@ export interface PracticePlan {
    * They still count (ticks, round marks, the check-in) but get no new reminders.
    */
   earlier?: string[];
+  /** 'weekly': a week of practice with a weekly check-in (from the round 2 check-in on). */
+  rhythm?: 'weekly';
+  /** Week number within the weekly rhythm (1 = the first weekly round). */
+  week?: number;
 }
 
 /** All days of the round: earlier days kept from a mid-round change, then the planned ones. */
@@ -113,6 +117,8 @@ export function makePlan(
   time: string,
   whenLabel: string,
   dayRule: DayRule,
+  /** Defaults to the day after the last session. */
+  checkin?: Date,
 ): PracticePlan {
   const sorted = [...days].sort((a, b) => a.getTime() - b.getTime());
   return {
@@ -120,8 +126,53 @@ export function makePlan(
     time,
     whenLabel,
     dayRule,
-    checkinDate: iso(checkinDateFor(sorted)),
+    checkinDate: iso(checkin ?? checkinDateFor(sorted)),
   };
+}
+
+/**
+ * Weekly rhythm (Tim, 7 Dec 2026). The weekly check-in falls on a fixed weekday,
+ * Monday unless the parent picks another. When the rhythm starts, the new skill
+ * starts straight away (today if the practice time is still ahead), and the first
+ * check-in is the first check-in weekday at least 7 days after the start, so a new
+ * skill always gets a full week (7 to 13 days). Skills like a points chart or
+ * planned ignoring need a week or two to settle, and ignored behaviour often gets
+ * worse first, so a shorter first week would check in at the worst moment.
+ * Later weeks with the same skill need at least 5 days, so a check-in done a day
+ * or two late doesn't push the next one back by a week.
+ */
+export const DEFAULT_CHECKIN_WEEKDAY = 1; // Monday
+export const WEEKLY_MIN_DAYS_NEW_SKILL = 7;
+export const WEEKLY_MIN_DAYS_SAME_SKILL = 5;
+
+/** The first date on or after `from` that falls on `weekday` (0 = Sunday). */
+export function nextWeekday(from: Date, weekday: number): Date {
+  return addDays(from, (weekday - from.getDay() + 7) % 7);
+}
+
+/**
+ * Practice days from `start` up to the day before the check-in: every day, or
+ * with `once` only the days on the start's weekday (once a week).
+ */
+export function weeklyDays(start: Date, checkin: Date, once = false): Date[] {
+  const days: Date[] = [];
+  for (let d = start; iso(d) < iso(checkin); d = addDays(d, 1)) {
+    if (!once || d.getDay() === start.getDay()) days.push(d);
+  }
+  return days;
+}
+
+/** A new weekly round planned at `now`: its practice days and its check-in. */
+export function weeklyRound(
+  now: Date,
+  time: string,
+  weekday: number,
+  minDays: number,
+  once = false,
+): { days: Date[]; checkin: Date } {
+  const start = startsToday(now, 'any', time) ? addDays(now, 0) : addDays(now, 1);
+  const checkin = nextWeekday(addDays(start, minDays), weekday);
+  return { days: weeklyDays(start, checkin, once), checkin };
 }
 
 function consecutive(days: Date[]): boolean {

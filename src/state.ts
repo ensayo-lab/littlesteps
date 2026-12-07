@@ -1,6 +1,7 @@
 import { del, get, set } from 'idb-keyval';
 import type { PracticePlan } from './trial';
 import type { Easier, Result } from './rounds';
+import type { Rhythm } from './journey';
 
 export type Phase = 'trial' | 'continue' | 'weekly';
 
@@ -24,6 +25,8 @@ export interface RoundCheckin {
   recommended: string;
   choice: string;
   date: string;
+  /** 'weekly' for a weekly check-in. */
+  rhythm?: 'weekly';
 }
 
 /** Everything the app stores. Lives only in this phone's IndexedDB (rule 1). */
@@ -42,6 +45,10 @@ export interface AppState {
   /** Legacy (before 25 Nov 2026): the old "Keep going" plan of 4 more days. Older saved data only. */
   followUp?: PracticePlan;
   phase?: Phase;
+  /** 3-day rounds (default) or the weekly rhythm, chosen at the round 2 check-in. */
+  rhythm?: Rhythm;
+  /** Weekday of the weekly check-in (0 = Sunday). Monday unless the parent picks another. */
+  checkinWeekday?: number;
   /** Answers from the first day-4 check-in format (older saved data). */
   trialCheckin?: TrialCheckin;
   /** Every round check-in, oldest first. */
@@ -77,6 +84,16 @@ export function currentPlan(s: AppState): PracticePlan | undefined {
 /** The number the next new plan gets: one more than the round check-ins so far. */
 export function nextRoundNumber(s: AppState): number {
   return (s.roundCheckins?.length ?? 0) + 1;
+}
+
+/** Skills practised so far, oldest first, one entry per checked-in round. */
+export function skillHistory(s: AppState): string[] {
+  return (s.roundCheckins ?? []).map((c) => c.skill);
+}
+
+/** The number the next weekly round gets: one more than the weekly check-ins so far. */
+export function nextWeekNumber(s: AppState): number {
+  return (s.roundCheckins ?? []).filter((c) => c.rhythm === 'weekly').length + 1;
 }
 
 const KEY = 'state';

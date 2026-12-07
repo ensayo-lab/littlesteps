@@ -2,13 +2,31 @@ import { useState } from 'preact/hooks';
 import { experience, fill, ui } from '../content';
 import type { ScreenProps } from '../App';
 import { buildIcs, downloadIcs, isAndroid, phoneTimeZone } from '../calendar';
-import { addDays, fromIso, iso, makePlan, midRoundSplit, nextRoundDays, startsToday, trialDays, type PracticePlan } from '../trial';
+import {
+  addDays,
+  DEFAULT_CHECKIN_WEEKDAY,
+  fromIso,
+  iso,
+  makePlan,
+  midRoundSplit,
+  nextRoundDays,
+  nextWeekday,
+  startsToday,
+  trialDays,
+  WEEKLY_MIN_DAYS_NEW_SKILL,
+  WEEKLY_MIN_DAYS_SAME_SKILL,
+  weeklyDays,
+  weeklyRound,
+  type PracticePlan,
+} from '../trial';
 import { checkinSentence, eventsFor, moduleFor, planSentence, trialContent } from '../planText';
-import { currentPlan, nextRoundNumber } from '../state';
+import { currentPlan, nextRoundNumber, nextWeekNumber } from '../state';
 import { StepProgress } from '../components';
 
 const c = experience.quick_start.how;
 type Choice = number | 'other' | null;
+/** Weekday chips for the weekly check-in, Monday first. */
+const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
 /** Step 3: one question ("When could you…?"); the app plans the rest. */
 export function How({ state, update, go }: ScreenProps) {
@@ -20,6 +38,7 @@ export function How({ state, update, go }: ScreenProps) {
   // Set once the parent edits days or time under "Change".
   const [customDays, setCustomDays] = useState<string[] | null>(null);
   const [customTime, setCustomTime] = useState<string | null>(null);
+  const [weekday, setWeekday] = useState(state.checkinWeekday ?? DEFAULT_CHECKIN_WEEKDAY);
 
   const pick = (ch: Choice) => {
     setChoice(ch);
@@ -35,8 +54,11 @@ export function How({ state, update, go }: ScreenProps) {
   const firstRun = !state.onboarded;
   // A new skill (fast start, or "Try a different skill") gets the preview before its time is picked.
   const lastCheckin = state.roundCheckins?.[state.roundCheckins.length - 1];
-  const newSkill = firstRun || (!midRound && lastCheckin?.choice === 'other_skill');
+  const newSkill = firstRun || (!midRound && !!lastCheckin && state.moduleId !== lastCheckin.skill);
   const tc = trialContent(state);
+  // Weekly rhythm: practice until a fixed check-in weekday (src/trial.ts, weeklyRound).
+  const weekly = !firstRun && (midRound ? current!.rhythm === 'weekly' : state.rhythm === 'weekly');
+  const week = midRound ? current!.week : nextWeekNumber(state);
   // During a round, the days already behind stay in the round and only the rest is planned again.
   const split = midRound ? midRoundSplit(current!, iso(today), state.ticks) : null;
   let plan: PracticePlan | null = null;
@@ -47,6 +69,22 @@ export function How({ state, update, go }: ScreenProps) {
     const time = customTime ?? opt?.time ?? otherTime;
     const label = opt?.label ?? otherLabel.trim();
     fromToday = !firstRun && !split?.todayKept && startsToday(today, 'any', time);
+    if (weekly) {
+      const once = tc.sessions === 'once_a_week';
+      let days: Date[];
+      let checkin: Date;
+      if (split) {
+        // Mid-week change: same check-in unless the weekday changes; the rest of the week is planned again.
+        const start = fromToday ? today : addDays(today, 1);
+        const kept = fromIso(current!.checkinDate);
+        checkin = kept.getDay() === weekday && iso(kept) > iso(start) ? kept : nextWeekday(addDays(start, 1), weekday);
+        days = weeklyDays(start, checkin, once);
+      } else {
+        const minDays = newSkill ? WEEKLY_MIN_DAYS_NEW_SKILL : WEEKLY_MIN_DAYS_SAME_SKILL;
+        ({ days, checkin } = weeklyRound(today, time, weekday, minDays, once));
+      }
+      plan = { ...makePlan(days, time, label, 'any', checkin), rhythm: 'weekly', week };
+    } else {
     const days = customDays
       ? customDays.map(fromIso)
       : split
@@ -57,6 +95,7 @@ export function How({ state, update, go }: ScreenProps) {
           ? nextRoundDays(today, rule, time)
           : trialDays(today, rule);
     plan = makePlan(days, time, label, customDays ? 'custom' : rule);
+    }
   }
 
   const next7 = Array.from({ length: 7 }, (_, i) => iso(addDays(today, fromToday ? i : i + 1)));
@@ -84,6 +123,7 @@ export function How({ state, update, go }: ScreenProps) {
       },
       followUp: undefined,
       phase: 'trial' as const,
+      ...(weekly ? { checkinWeekday: weekday } : {}),
       // The fast start always uses the short version; later re-plans keep the parent's choice.
       short: firstRun ? true : state.short,
       startDate: state.startDate ?? iso(today),
@@ -175,7 +215,35 @@ export function How({ state, update, go }: ScreenProps) {
           <button type="button" class="link-button" aria-expanded={changing} onClick={() => setChanging(!changing)}>
             {changing ? c.change_done : c.change_link}
           </button>
-          {changing && (
+          {changing && weekly && (
+            <div class="change">
+              <p class="change-label">{c.checkin_day_label}</p>
+              <div class="chips days">
+                {WEEK_ORDER.map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    class="chip day"
+                    aria-pressed={weekday === d}
+                    onClick={() => setWeekday(d)}
+                  >
+                    {ui.weekdays_short[d]}
+                  </button>
+                ))}
+              </div>
+              <p class="note small-gap">{c.checkin_day_hint}</p>
+              <label class="time-row">
+                <span>{c.change_time_label}</span>
+                <input
+                  class="text-input time"
+                  type="time"
+                  value={plan.time}
+                  onInput={(e) => setCustomTime((e.target as HTMLInputElement).value || plan!.time)}
+                />
+              </label>
+            </div>
+          )}
+          {changing && !weekly && (
             <div class="change">
               <p class="change-label">{c.change_days_label}</p>
               <div class="chips days">
@@ -208,7 +276,7 @@ export function How({ state, update, go }: ScreenProps) {
 
       <div class="actions">
         <button type="button" class="primary" disabled={!plan} onClick={() => finish(true)}>
-          {fill(c.calendar_button, { n: plan ? plan.days.length : 3 })}
+          {weekly ? c.calendar_button_weekly : fill(c.calendar_button, { n: plan ? plan.days.length : 3 })}
         </button>
         <button type="button" class="secondary" disabled={!plan} onClick={() => finish(false)}>
           {c.skip_button}

@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "draft",
   "locale": "en",
   "description": "All the text for the journey around the modules: welcome, planning the week, the practice partner, the weekly loop, coming back after a gap, and finishing. See docs/design-rationale.md for why each part exists.",
@@ -106,7 +106,11 @@
     "show_steps": "Show the full steps",
     "hide_steps": "Show the short version",
     "checkin_line": "Check-in on {day}, about 2 minutes",
-    "change_plan": "Change time or days"
+    "change_plan": "Change time or days",
+    "week_label": "Week {week}, day {day} of {total}",
+    "week_label_short": "Week {week}",
+    "checkin_line_weekly": "Weekly check-in on {day}, about 5 minutes",
+    "between_button_weekly": "Plan the next week"
   },
   "after_checkin": {
     "adaptation": "Message and options from routing.json > weekly_adaptation.",
@@ -194,13 +198,26 @@
       "title": "Pick a skill to try",
       "intro": "Each one takes a few minutes a day. You can try the others later.",
       "options": [
-        "m1_special_time",
         "m2_praise",
-        "m6_staying_calm"
+        "m1_special_time",
+        "m7_emotion_coaching"
       ],
-      "recommended": "m1_special_time",
+      "recommended": "m2_praise",
       "recommended_label": "Recommended start",
-      "recommended_note": "Proven parenting programmes teach this one first. It makes the other skills easier."
+      "recommended_note": "Praise with a small reward has the strongest evidence of any part of parenting programmes. It takes a few minutes and fits into the day.",
+      "options_note": "Round 1 shows these three. Later picks come from suggestSkills (src/journey.ts).",
+      "next_title": "Pick your next skill",
+      "next_intro": "Each one builds on what you've practised so far.",
+      "weekly_title": "Pick a skill for the week",
+      "weekly_intro": "These take a week or two to settle, so a weekly rhythm suits them.",
+      "suggested_label": "Suggested",
+      "practised_label": "Practised before",
+      "keep_link": "Or keep practising {skill}",
+      "reasons": {
+        "evidence": "Of the skills you haven't tried yet, this one has the strongest evidence.",
+        "builds_on": "Builds on {skill}, which you've practised.",
+        "after_parent": "After a skill just for you, one to do with your child."
+      }
     },
     "how": {
       "progress": "Step 3 of 3",
@@ -246,7 +263,15 @@
       "chip_format": "{label} · {time}",
       "preview_title": "What you'll do",
       "first_time_title": "Before the first time",
-      "replan_note": "Your earlier calendar entries stay. You can delete them in your calendar."
+      "replan_note": "Your earlier calendar entries stay. You can delete them in your calendar.",
+      "plan_line_weekly": "Every day from {first}, {when}.",
+      "plan_line_weekly_custom": "Every day from {first} at {time}.",
+      "plan_line_once": "Once a week from {first}, {when}.",
+      "plan_line_once_custom": "Once a week from {first} at {time}.",
+      "checkin_line_weekly": "Weekly check-in on {weekday}. The first one is in {n} days.",
+      "checkin_day_label": "Weekly check-in day",
+      "checkin_day_hint": "A new skill gets at least a full week before its first check-in.",
+      "calendar_button_weekly": "Add the reminders"
     },
     "calendar_android": {
       "title": "Add your reminders",
@@ -327,7 +352,7 @@
       "shorter": "Shorter counts. A small version done often works better than a long one done rarely.",
       "pushback": "Pushback is common at the start. The tips for that are at the top this round.",
       "natural": "It feels odd at first for most parents. The example is at the top this round to borrow from.",
-      "ready_more": "Nice. A few more days and it starts to feel like a habit.",
+      "ready_more": "Nice. A few more days make it easier.",
       "ready_more_rhythm": "You've got a rhythm going. A weekly plan could be a good next step.",
       "ok": "Thanks. Here's a suggestion for the next round."
     },
@@ -339,7 +364,8 @@
       "change": "Change time or days",
       "other_skill": "Try a different skill",
       "rhythm": "Move to a weekly rhythm",
-      "pause": "Pause here for now"
+      "pause": "Pause here for now",
+      "rounds": "Back to 3-day rounds"
     },
     "round2_title": "Two rounds done",
     "round2_intro": "Thanks for sticking with it. Here's how this round went, and what could come next.",
@@ -348,6 +374,34 @@
       "Yes, try 10 minutes",
       "Keep it short"
     ],
-    "full_version_note": "Show full_version_offer only for special time, ages 4–9."
+    "full_version_note": "Show full_version_offer only for special time, ages 4–9.",
+    "title_weekly": "Weekly check-in",
+    "result_question_weekly": "How did this week go?",
+    "next_options_weekly": {
+      "keep_going": "Keep going: another week, same time",
+      "keep_going_shorter": "Another week with the shorter version"
+    },
+    "continue_button": "Next",
+    "rhythm": {
+      "title": "How would you like to go on?",
+      "intro": "You can keep the short rounds, or move to one check-in a week.",
+      "options": {
+        "rounds": {
+          "label": "Keep going in 3-day rounds",
+          "description": "3 days of practice, then a 2-minute check-in."
+        },
+        "weekly": {
+          "label": "Move to a weekly rhythm",
+          "description": "Practise most days, with one check-in a week. Room for skills that take a week or two to settle, like a points chart."
+        },
+        "pause": {
+          "label": "Pause here for now"
+        }
+      },
+      "weekly_note": "The weekly check-in is on Monday unless you pick another day. A new skill starts straight away and gets at least a full week before its first check-in."
+    },
+    "messages_weekly": {
+      "ok": "Thanks. Here's a suggestion for next week."
+    }
   }
 }

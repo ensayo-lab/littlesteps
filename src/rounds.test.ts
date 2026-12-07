@@ -91,12 +91,32 @@ describe('roundNextStep: extra cases', () => {
   });
 });
 
-describe('roundNextStep: while the weekly check-in is not built', () => {
-  const noWeekly = (p: Partial<NextStepInput>) => run({ ...p, weeklyAvailable: false });
+describe('roundNextStep: weekly rhythm (7 Dec 2026)', () => {
+  const weekly = (p: Partial<NextStepInput>) => run({ ...p, rhythm: 'weekly' });
 
-  it('is the default', () => {
-    expect(roundNextStep({ round: 2, result: 'all', skill: 'm1_special_time', hardRoundsInARowWithSkill: 0 }).options).not.toContain('rhythm');
+  it('is available by default from round 2', () => {
+    expect(roundNextStep({ round: 2, result: 'all', skill: 'm1_special_time', hardRoundsInARowWithSkill: 0 }).options).toContain('rhythm');
   });
+
+  it('in the weekly rhythm offers going back to 3-day rounds instead of the weekly rhythm', () => {
+    const s = weekly({ round: 4, result: 'all', easier: 'ready_more' });
+    expect(s.options).not.toContain('rhythm');
+    expect(s.options).toContain('rounds');
+    expect(s.options[s.options.length - 1]).toBe('pause');
+  });
+
+  it('in the weekly rhythm, ready for more → keep going (another week)', () => {
+    expect(weekly({ round: 4, result: 'all', easier: 'ready_more' }).recommended).toBe('keep_going');
+  });
+
+  it('in the weekly rhythm the usual rows still apply', () => {
+    expect(weekly({ round: 4, easier: 'better_time' }).recommended).toBe('change_time');
+    expect(weekly({ round: 4, easier: 'shorter' }).recommended).toBe('keep_going_shorter');
+  });
+});
+
+describe('roundNextStep: with the weekly rhythm switched off', () => {
+  const noWeekly = (p: Partial<NextStepInput>) => run({ ...p, weeklyAvailable: false });
 
   it('never offers the weekly rhythm, in any round or row', () => {
     for (const round of [1, 2, 3, 5]) {

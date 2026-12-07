@@ -4,7 +4,7 @@ import reminders from '../content/reminders.json';
 import { buildIcs, googleCalendarUrl, isAndroid, planEvents } from './calendar';
 import { fromIso, makePlan } from './trial';
 
-const trial = modules.modules.find((m) => m.id === 'm1_special_time')!.trial!['4-9'];
+const trial = modules.modules.find((m) => m.id === 'm1_special_time')!.trial!['4-9']!;
 const ev = reminders.events;
 
 // School days from a Thursday: Fri, Mon, Tue at 17:00; check-in Wed.

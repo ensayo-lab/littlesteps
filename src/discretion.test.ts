@@ -11,7 +11,7 @@ import { fromIso, makePlan } from './trial';
 // Words that would tell an outsider this is about a child, family life,
 // behaviour, parenting, emotions or health.
 const REVEALING =
-  /\b(child|children|kids?|son|daughter|teen\w*|toddler|baby|family|parent\w*|mum|mom|dad|behavio\w*|tantrums?|outbursts?|discipline|punish\w*|consequences?|rewards?|shout\w*|yell\w*|anger|angry|temper|stress\w*|anxi\w*|calm\w*|therapy|adhd|diagnos\w*|symptoms?|disorder|treatment|praise|special needs)\b/i;
+  /\b(child|children|kids?|son|daughter|teen\w*|toddler|baby|family|parent\w*|mum|mom|dad|behavio\w*|tantrums?|outbursts?|discipline|punish\w*|consequences?|rewards?|shout\w*|yell\w*|anger|angry|temper|stress\w*|anxi\w*|calm\w*|therapy|adhd|diagnos\w*|symptoms?|disorder|treatment|praise|special needs|feelings?|emotion\w*|upset\w*|stickers?|bedtime|teeth)\b/i;
 
 type Trial = {
   event_title: string;
@@ -52,7 +52,7 @@ describe('rule 8: discreet calendar text', () => {
 
   it('the Google Calendar link carries only title, notes, times, time zone and repeat', () => {
     const plan = makePlan([fromIso('2026-11-23')], '17:00', 'After school pick-up', 'any');
-    const trial = modules.modules[0].trial!['4-9'];
+    const trial = modules.modules[0].trial!['4-9']!;
     const [practice] = planEvents(plan, trial, ev.trial_practice.notes_suffix, ev.trial_checkin);
     const keys = [...new URL(googleCalendarUrl(practice, 'Europe/Madrid')).searchParams.keys()].sort();
     expect(keys).toEqual(['action', 'ctz', 'dates', 'details', 'recur', 'text']);
@@ -77,16 +77,28 @@ describe('rule 8: tailoring answers never reach calendar text', () => {
     ],
   };
 
-  for (const moduleId of ['m1_special_time', 'm2_praise', 'm6_staying_calm']) {
-    for (const ageBand of ['4-9', '10-16'] as const) {
-      for (const variant of [undefined, 'shorter'] as const) {
-        it(`${moduleId} ${ageBand} ${variant ?? 'normal'}: no answer appears in titles, notes or links`, () => {
-          const plan = { ...makePlan([fromIso('2026-11-26')], '17:00', S.when, 'any'), variant };
-          const events = eventsFor({ ...state, moduleId, ageBand } as never, plan);
-          const out = JSON.stringify(events) + events.map((e) => googleCalendarUrl(e, 'Europe/Madrid')).join(' ');
-          expect(out).not.toMatch(/ZZ\w+ZZ/);
-        });
-      }
-    }
+  // Every skill with calendar text, both age bands, both versions, both rhythms.
+  const cases = modules.modules
+    .filter((m) => m.trial)
+    .flatMap((m) =>
+      (['4-9', '10-16'] as const).flatMap((ageBand) =>
+        ([undefined, 'shorter'] as const).flatMap((variant) =>
+          ([undefined, 'weekly'] as const).map((rhythm) => ({ moduleId: m.id, ageBand, variant, rhythm })),
+        ),
+      ),
+    );
+  for (const { moduleId, ageBand, variant, rhythm } of cases) {
+    it(`${moduleId} ${ageBand} ${variant ?? 'normal'} ${rhythm ?? 'rounds'}: no answer appears in titles, notes or links`, () => {
+      const plan = { ...makePlan([fromIso('2026-11-26')], '17:00', S.when, 'any'), variant, rhythm };
+      const events = eventsFor({ ...state, moduleId, ageBand } as never, plan);
+      const out = JSON.stringify(events) + events.map((e) => googleCalendarUrl(e, 'Europe/Madrid')).join(' ');
+      expect(out).not.toMatch(/ZZ\w+ZZ/);
+    });
   }
+
+  it('a weekly plan uses the weekly check-in entry', () => {
+    const plan = { ...makePlan([fromIso('2026-11-26')], '17:00', S.when, 'any'), rhythm: 'weekly' as const };
+    const [, checkin] = eventsFor(state as never, plan);
+    expect(checkin.title).toBe(reminders.events.weekly_checkin.title);
+  });
 });

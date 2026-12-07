@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  addDays,
+  nextWeekday,
+  weeklyDays,
+  weeklyRound,
   checkinDateFor,
   dayList,
   daysDone,
@@ -180,5 +184,58 @@ describe('changing time or days during a round keeps the days behind', () => {
     const changed = { earlier: ['2026-11-16'], days: ['2026-11-18', '2026-11-19'] };
     expect(roundDays(changed)).toEqual(['2026-11-16', '2026-11-18', '2026-11-19']);
     expect(daysDone(changed, ['2026-11-16', '2026-11-18'])).toBe(2);
+  });
+});
+
+describe('weekly rhythm: check-in on a fixed weekday (Tim, 7 Dec 2026)', () => {
+  const at = (isoDay: string, hh: number) => {
+    const d = fromIso(isoDay);
+    d.setHours(hh, 0, 0, 0);
+    return d;
+  };
+  const MON = 1;
+
+  it('nextWeekday finds the same day or the next one', () => {
+    expect(iso(nextWeekday(fromIso('2026-12-07'), MON))).toBe('2026-12-07'); // a Monday
+    expect(iso(nextWeekday(fromIso('2026-12-08'), MON))).toBe('2026-12-14');
+  });
+
+  it('a new skill starts straight away and gets at least a full week (7 to 13 days)', () => {
+    for (let i = 0; i < 7; i++) {
+      const day = iso(addDays(fromIso('2026-12-07'), i));
+      const { days, checkin } = weeklyRound(at(day, 9), '17:00', MON, 7);
+      expect(iso(days[0]), day).toBe(day); // today, the time is still ahead
+      expect(checkin.getDay()).toBe(MON);
+      const length = (checkin.getTime() - days[0].getTime()) / 86_400_000;
+      expect(length).toBeGreaterThanOrEqual(7);
+      expect(length).toBeLessThanOrEqual(13);
+      expect(days).toHaveLength(Math.round(length)); // every day until the check-in
+    }
+  });
+
+  it('starts tomorrow when the practice time has passed', () => {
+    const { days } = weeklyRound(at('2026-12-09', 20), '17:00', MON, 7);
+    expect(iso(days[0])).toBe('2026-12-10');
+  });
+
+  it('later weeks: a check-in on time leads to exactly one week', () => {
+    const { days, checkin } = weeklyRound(at('2026-12-14', 9), '17:00', MON, 5);
+    expect(iso(days[0])).toBe('2026-12-14');
+    expect(iso(checkin)).toBe('2026-12-21');
+  });
+
+  it('later weeks: a check-in a day late still keeps the Monday the week after', () => {
+    const { checkin } = weeklyRound(at('2026-12-15', 20), '17:00', MON, 5);
+    expect(iso(checkin)).toBe('2026-12-21');
+  });
+
+  it('once a week: only the start weekday', () => {
+    const days = weeklyDays(fromIso('2026-12-06'), fromIso('2026-12-21'), true).map(iso);
+    expect(days).toEqual(['2026-12-06', '2026-12-13', '2026-12-20']);
+  });
+
+  it('a weekly series has a repeat rule that gives exactly its days', () => {
+    const { days } = weeklyRound(at('2026-12-09', 9), '17:00', MON, 7);
+    expect(practiceRrule(days.map(iso))).toBe(`FREQ=DAILY;COUNT=${days.length}`);
   });
 });
