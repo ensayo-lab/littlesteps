@@ -15,6 +15,7 @@
     "pick_strategy": "Pick a skill",
     "how": "When you'll do it",
     "calendar": "Add reminders",
+    "reminders": "Reminders",
     "this_week": "This week",
     "trial_checkin": "How did it go?",
     "checkin": "Weekly check-in",
@@ -45,5 +46,13 @@
     "Thu",
     "Fri",
     "Sat"
-  ]
+  ],
+  "test_menu_native": {
+    "pending_title": "Pending reminders",
+    "pending_none": "None pending.",
+    "move_today": "Move today's reminders to 1 minute from now",
+    "moved": "Copies set for 1, 2, 3… minutes from now.",
+    "mode_title": "Reminder mode",
+    "refresh": "Refresh list"
+  }
 }

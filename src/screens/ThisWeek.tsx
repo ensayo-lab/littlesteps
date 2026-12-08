@@ -7,6 +7,7 @@ import { currentPlan } from '../state';
 import { extraDays, fromIso, iso, roundDays } from '../trial';
 import { moduleFor, splitExample, trialContent } from '../planText';
 import { easierLabel } from './TrialCheckin';
+import { nativeMode } from '../notifications';
 
 const t = experience.this_week;
 const weekdayShort = (d: string) => ui.weekdays_short[fromIso(d).getDay()];
@@ -238,6 +239,9 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
           </p>
         )
       )}
+      {__NATIVE__ && plan && !between && nativeMode(state) === 'notifications' && (
+        <p class="note small centred">{weekly ? t.reminders_set_weekly : t.reminders_set}</p>
+      )}
       {plan && !between && !checkinDue && (
         <button type="button" class="link-button centred" onClick={() => go('how')}>
           {t.change_plan}
@@ -255,6 +259,11 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
       </details>
 
       <p class="note">{modules.footer_every_module}</p>
+      {__NATIVE__ && (
+        <button type="button" class="link-button centred" onClick={() => go('settings')}>
+          {t.settings_link}
+        </button>
+      )}
       {modules.status === 'draft' && <p class="draft-label">{ui.draft_label}</p>}
     </section>
   );

@@ -15,7 +15,8 @@ export function Calendar({ state, update, go }: ScreenProps) {
 
   const events = eventsFor(state, plan);
   const tz = phoneTimeZone();
-  const google = state.reminders === 'google';
+  // Native app until N4 (CalendarBridge): calendar mode uses the Google Calendar links too.
+  const google = state.reminders === 'google' || (__NATIVE__ && state.reminders === 'calendar');
   const ca = experience.quick_start.calendar_android;
   const c = google ? ca : experience.quick_start.calendar_file;
 
@@ -80,9 +81,11 @@ export function Calendar({ state, update, go }: ScreenProps) {
             ))}
           </NavList>
           <p class="note small">{ca.google_note}</p>
-          <button type="button" class="link-button inline small-gap" onClick={download}>
-            {ca.fallback_link}
-          </button>
+          {!__NATIVE__ && (
+            <button type="button" class="link-button inline small-gap" onClick={download}>
+              {ca.fallback_link}
+            </button>
+          )}
         </>
       ) : (
         <button type="button" class="link-button inline small-gap" onClick={download}>

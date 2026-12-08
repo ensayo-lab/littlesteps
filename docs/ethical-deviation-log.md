@@ -36,6 +36,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 | B6 | Build tools with known advisories | 7 | Open, re-check before launch |
 | B7 | Testing with Tim's own phone and calendar | 1 (in spirit) | Accepted |
 | B9 | New dependencies for the native apps (Capacitor) | 7 | Accepted (Tim, 8 Dec 2026) |
+| A10 | Notifications show text outside the app (native) | 8 | Open, review after the first tester round |
 
 ---
 
@@ -54,6 +55,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Decided by:** Tim, 22 Nov 2026.
 - **Tested:** Tim confirmed on 3 Dec 2026 that the Android reminders work on his phone. The iPhone .ics file is still untested (Safari and the home-screen app): test it before iPhone users join the friend test.
 - **Review:** After the friend test. Drop it if a no-network method that works on Android appears.
+- **Native app (branch `native`, 8 Dec 2026):** to be closed for native in N4, when the phone's own calendar app opens filled in (`CalendarBridge`, no network). Until then the native debug builds on Tim's phone use the same Google Calendar links when "Use my calendar instead" is chosen. No tester build gets this interim.
 
 ### A2. Calendar entries leave the phone
 
@@ -121,6 +123,15 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Risk minimised by:** The name says nothing about behaviour, parenting, health or a particular child, and also reads as "small steps" in any habit. Calendar entries keep "Coach: " plus the activity, so nothing on the lock screen or in a shared calendar carries the app name (rule 8 and `src/discretion.test.ts` unchanged). The icon is abstract and neutral: four dots that grow as they rise, the first ones on a highlighter stroke (new icon, Tim, 5 Dec 2026), nothing about children or family. Calendar notes still say "Open the coach app".
 - **Decided by:** Tim, 5 Dec 2026.
 - **Review:** After the friend test: ask testers whether the name on their home screen felt fine to them, or would feel awkward if someone else saw it.
+
+### A10. Notifications show text outside the app (native app)
+
+- **What:** In the native app, reminders appear on the lock screen, in the notification shade and possibly on a paired watch: the skill's calendar title and notes ("Coach: 5 min special time"), "Coach: whenever it fits today", the check-in reminder, and in the phone's settings the channel names "Reminders" and "Quiet notes".
+- **Guideline bent:** Rule 8 (anything shown outside the app must look ordinary to an outsider).
+- **Why:** Reminders at the planned moment are a key ingredient (design rationale, implementation intentions). On-phone notifications can be cancelled once the day is ticked and can be quiet, which calendar entries can't.
+- **Risk minimised by:** The texts are the same discreet calendar texts (titles "Coach: " plus an everyday activity, at most 32 characters, nothing about children, family, behaviour, emotions or health, never the parent's answers or "when" words). `src/discretion.test.ts` checks every notification title, body, channel name and the Done label, and runs every skill, age band, version and rhythm through `plannedNotifications` with dummy answers. Notifications are scheduled and delivered by the phone itself: no push service, nothing leaves the phone. At most one with sound a day, none once the day is ticked. The phone's own lock-screen setting (hide sensitive content) still applies.
+- **Decided by:** Tim, 8 Dec 2026 (`docs/native-notifications.md`).
+- **Review:** After the first tester round: ask testers whether anything on their lock screen felt too revealing.
 
 ---
 
@@ -198,7 +209,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 
 ### B9. New dependencies for the native apps (Capacitor)
 
-- **What:** The native Android and iOS apps (branch `native`, `docs/native-notifications.md`) add `@capacitor/core`, `@capacitor/app` and `@capacitor/android` (Capacitor 9), with `@capacitor/cli` as a build tool. Approved for later sessions, not installed yet: `@capacitor/local-notifications` (N3) and `@capacitor/ios` (N5).
+- **What:** The native Android and iOS apps (branch `native`, `docs/native-notifications.md`) add `@capacitor/core`, `@capacitor/app` and `@capacitor/android` (Capacitor 9), with `@capacitor/cli` as a build tool. `@capacitor/local-notifications` 9.0.0 installed in N3 (8 Dec 2026); its manifest's exact-alarm permission is removed (reminders are inexact). `@capacitor/ios` waits for N5. Building the plugins needs Java 21 on the build computer (build-time only).
 - **Guideline bent:** 7 (only Vite, TypeScript, Preact, vite-plugin-pwa, idb-keyval and Vitest).
 - **Why:** A web app can only remind through calendar entries. A native shell lets the phone itself schedule reminders, with nothing leaving the phone.
 - **Risk minimised by:** Capacitor is open source and maintained by Ionic. It serves the app from inside the APK and sends nothing anywhere; no push service, Firebase or Google services (the template's google-services hook is removed). The web build doesn't contain any of it: native code sits behind a build-time flag, and `npm run build` produces byte-identical files (checked on 8 Dec 2026). Cloud backup of the app's data is switched off (`allowBackup="false"` and `data_extraction_rules.xml`), so the parent's data isn't copied to Google Drive (rule 1); a direct transfer to the parent's own new phone is left as Android does it. Anything else needs Tim's OK first; the calendar fallback will be a small plugin in this repository, not third-party code.

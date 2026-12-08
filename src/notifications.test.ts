@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import modules from '../content/modules.json';
 import reminders from '../content/reminders.json';
-import { notificationId, plannedNotifications, testNotification } from './notifications';
+import { afterPlanScreen, nativeMode, notificationId, plannedNotifications, reminderSummary, testNotification } from './notifications';
+import experience from '../content/experience.json';
 import { DEFAULT_STATE, type AppState } from './state';
 import { fromIso, makePlan, type PracticePlan } from './trial';
 import { trialContent } from './planText';
@@ -223,5 +224,40 @@ describe('notification ids', () => {
     expect(t.at.getTime() - now.getTime()).toBe(10_000);
     expect([t.title, t.body]).toEqual([notes.test.title, notes.test.body]);
     expect(t.id).toBe(notificationId('test', '2026-12-08'));
+  });
+});
+
+describe('native reminder flow (Part 4)', () => {
+  it('asks how to be reminded only while it is not chosen yet', () => {
+    expect(afterPlanScreen({ reminders: undefined })).toBe('reminders');
+    // Values from the web app mean "not chosen" in the native app.
+    for (const r of ['google', 'file', 'offer'] as const) expect(afterPlanScreen({ reminders: r })).toBe('reminders');
+    expect(afterPlanScreen({ reminders: 'notifications' })).toBe('this_week');
+    expect(afterPlanScreen({ reminders: 'none' })).toBe('this_week');
+    expect(afterPlanScreen({ reminders: 'calendar' })).toBe('calendar');
+    expect(nativeMode({ reminders: 'file' })).toBeUndefined();
+  });
+});
+
+describe('reminderSummary: what the Reminders screen says is coming', () => {
+  const rn = experience.reminders_native;
+  it('fixed: one reminder at the time, the check-in day, and that ticking cancels', () => {
+    expect(reminderSummary(stateWith())).toEqual([
+      'A reminder at 18:30 on each practice day.',
+      'One reminder on Saturday for the 2-minute check-in.',
+      rn.ticked,
+    ]);
+  });
+  it('watch: the morning note only when it will really come', () => {
+    expect(reminderSummary(stateWith({ moduleId: 'm2_praise' }))[0]).toBe(rn.watch.replace('{time}', '18:30'));
+    const off = stateWith({ moduleId: 'm2_praise', reminderPrefs: { morningNote: false, morningTime: '08:00' } });
+    expect(reminderSummary(off)[0]).toBe(rn.watch_no_morning.replace('{time}', '18:30'));
+  });
+  it('situation: the quiet note 15 minutes before', () => {
+    expect(reminderSummary(stateWith({ moduleId: 'm7_emotion_coaching' }))[0]).toBe(rn.situation.replace('{time}', '18:15'));
+  });
+  it('weekly: the weekly check-in', () => {
+    const s = stateWith({ trial: plan({ rhythm: 'weekly', week: 1 }) });
+    expect(reminderSummary(s)[1]).toBe('One reminder on Saturday for the weekly check-in.');
   });
 });

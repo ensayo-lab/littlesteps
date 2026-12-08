@@ -5,6 +5,7 @@ export const SCREENS = [
   'pick_strategy',
   'how',
   'calendar',
+  'reminders',
   'this_week',
   'trial_checkin',
   'checkin',

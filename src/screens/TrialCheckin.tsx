@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { afterPlanScreen } from '../notifications';
 import { experience } from '../content';
 import { BecauseNote, NavList, NavRow, RadioList } from '../components';
 import type { ScreenProps } from '../App';
@@ -128,6 +129,13 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
     if (choice === 'keep_going' && (easier === 'pushback' || easier === 'natural')) next.focus = easier;
 
     const full: Partial<AppState> = { ...patch, trial: next, phase: 'trial', short };
+    if (__NATIVE__) {
+      // Native app: notifications follow the new round by themselves; the calendar
+      // or the Reminders screen only when that's what the parent chose (or hasn't yet).
+      update(full);
+      go(afterPlanScreen(state));
+      return;
+    }
     // Android: the Google Calendar links are optional on the next screen.
     // Elsewhere the next screen asks first ("Add reminders" or "Not now").
     update({ ...full, reminders: isAndroid() ? 'google' : 'offer' });

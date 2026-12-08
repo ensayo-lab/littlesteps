@@ -111,7 +111,10 @@
     "week_label": "Week {week}, day {day} of {total}",
     "week_label_short": "Week {week}",
     "checkin_line_weekly": "Weekly check-in on {day}, about 5 minutes",
-    "between_button_weekly": "Plan the next week"
+    "between_button_weekly": "Plan the next week",
+    "reminders_set": "Reminders set for this round",
+    "reminders_set_weekly": "Reminders set for this week",
+    "settings_link": "Reminders and settings"
   },
   "after_checkin": {
     "adaptation": "Message and options from routing.json > weekly_adaptation.",
@@ -272,7 +275,8 @@
       "checkin_line_weekly": "Weekly check-in on {weekday}. The first one is in {n} days.",
       "checkin_day_label": "Weekly check-in day",
       "checkin_day_hint": "A new skill gets at least a full week before its first check-in.",
-      "calendar_button_weekly": "Add the reminders"
+      "calendar_button_weekly": "Add the reminders",
+      "next_button_native": "Next"
     },
     "calendar_android": {
       "title": "Add your reminders",
@@ -404,5 +408,46 @@
     "messages_weekly": {
       "ok": "Thanks. Here's a suggestion for next week."
     }
+  },
+  "reminders_native": {
+    "description": "Native app only (docs/native-notifications.md, Part 4): shown after a plan is made while the parent hasn't chosen how to be reminded yet. Later rounds follow the choice without asking again.",
+    "title": "Reminders for this round",
+    "title_weekly": "Reminders for this week",
+    "intro": "Here's exactly what you'd get:",
+    "fixed": "A reminder at {time} on each practice day.",
+    "watch": "A quiet note in the morning, and a reminder at {time} only if you haven't ticked the day yet.",
+    "watch_no_morning": "A reminder at {time} on each practice day, only if you haven't ticked the day yet.",
+    "situation": "A quiet note at {time} on each practice day, just before the time you said things usually come up.",
+    "checkin": "One reminder on {checkin_day} for the 2-minute check-in.",
+    "checkin_weekly": "One reminder on {checkin_day} for the weekly check-in.",
+    "ticked": "Once you tick a day, its reminder is cancelled. Reminders are set on this phone; nothing is sent from the app.",
+    "turn_on": "Turn on reminders",
+    "calendar": "Use my calendar instead",
+    "none": "No reminders for now",
+    "denied_title": "Reminders are off in your phone's settings",
+    "denied_body": "You can turn them on in your phone's settings, use your calendar instead, or carry on without reminders. You can change this any time under Reminders and settings.",
+    "open_settings": "Open phone settings",
+    "continue_without": "Continue without reminders"
+  },
+  "settings_native": {
+    "description": "Native app only (docs/native-notifications.md, Part 6). Only the Reminders section is built; the rest of Settings is still to come.",
+    "reminders_title": "Reminders",
+    "mode_legend": "How would you like to be reminded?",
+    "modes": {
+      "notifications": "Phone notifications",
+      "calendar": "Calendar entries",
+      "none": "No reminders"
+    },
+    "calendar_to_notifications": "Your calendar entries stay. You can delete them in your calendar.",
+    "notifications_to_calendar": "Phone reminders for this round are cancelled. Add the calendar entries so you still get reminders.",
+    "add_calendar_entries": "Add the calendar entries",
+    "morning_note": "Quiet note in the morning",
+    "morning_time": "Time of the morning note",
+    "morning_note_hint": "For skills that can happen any time of day. It makes no sound.",
+    "test_button": "Send a test reminder",
+    "test_note": "It arrives in about 10 seconds. Lock your phone and wait.",
+    "denied": "Reminders are off in your phone's settings.",
+    "open_settings": "Open phone settings",
+    "more_coming": "More settings are still being built."
   }
 }

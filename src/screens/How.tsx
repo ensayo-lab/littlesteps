@@ -21,6 +21,7 @@ import {
 } from '../trial';
 import { checkinSentence, eventsFor, moduleFor, planSentence, trialContent } from '../planText';
 import { currentPlan, nextRoundNumber, nextWeekNumber } from '../state';
+import { afterPlanScreen, nativeMode } from '../notifications';
 import { StepProgress } from '../components';
 
 const c = experience.quick_start.how;
@@ -129,6 +130,14 @@ export function How({ state, update, go }: ScreenProps) {
       short: firstRun ? true : state.short,
       startDate: state.startDate ?? iso(today),
     };
+    if (__NATIVE__) {
+      // Native app: ask how to be reminded only while it isn't chosen yet (Part 4);
+      // otherwise notifications follow the new plan by themselves.
+      const next = afterPlanScreen(state);
+      update(next === 'this_week' ? { ...base, onboarded: true } : base);
+      go(next);
+      return;
+    }
     if (!withReminders) {
       update({ ...base, reminders: 'none', onboarded: true });
       go('this_week');
@@ -276,13 +285,23 @@ export function How({ state, update, go }: ScreenProps) {
       )}
 
       <div class="actions">
-        <button type="button" class="primary" disabled={!plan} onClick={() => finish(true)}>
-          {weekly ? c.calendar_button_weekly : fill(c.calendar_button, { n: plan ? plan.days.length : 3 })}
-        </button>
-        <button type="button" class="secondary" disabled={!plan} onClick={() => finish(false)}>
-          {c.skip_button}
-        </button>
-        {midRound && state.reminders !== 'none' && <p class="note small centred">{c.replan_note}</p>}
+        {__NATIVE__ ? (
+          <button type="button" class="primary" disabled={!plan} onClick={() => finish(true)}>
+            {c.next_button_native}
+          </button>
+        ) : (
+          <>
+            <button type="button" class="primary" disabled={!plan} onClick={() => finish(true)}>
+              {weekly ? c.calendar_button_weekly : fill(c.calendar_button, { n: plan ? plan.days.length : 3 })}
+            </button>
+            <button type="button" class="secondary" disabled={!plan} onClick={() => finish(false)}>
+              {c.skip_button}
+            </button>
+          </>
+        )}
+        {midRound && (__NATIVE__ ? nativeMode(state) === 'calendar' : state.reminders !== 'none') && (
+          <p class="note small centred">{c.replan_note}</p>
+        )}
         <p class="note small centred">{c.privacy_note}</p>
       </div>
     </section>

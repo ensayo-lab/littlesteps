@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:allowBackup="false"
@@ -40,4 +41,9 @@
 
     <!-- Debug builds only: the release build removes it (src/release/AndroidManifest.xml). -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Reminders are inexact (docs/native-notifications.md, Part 3): the notifications
+         plugin asks for exact alarms by default, which Android 14+ denies for apps like
+         this one and which would open the "Alarms & reminders" settings. Removed. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 </manifest>

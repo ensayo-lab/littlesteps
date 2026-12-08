@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { ui } from './content';
+import { experience, ui } from './content';
 import { SCREENS, type Screen } from './navigation';
 import { deleteEverything, loadState, saveState, type AppState } from './state';
 import { Welcome } from './screens/Welcome';
@@ -10,6 +10,8 @@ import { Calendar } from './screens/Calendar';
 import { ThisWeek } from './screens/ThisWeek';
 import { TrialCheckin } from './screens/TrialCheckin';
 import { Help } from './screens/Help';
+import { Reminders } from './screens/Reminders';
+import { Settings } from './screens/Settings';
 import { Placeholder } from './screens/Placeholder';
 import { ChevronLeft } from './icons';
 
@@ -45,6 +47,8 @@ export function App() {
 
   // Android back button (native app only; __NATIVE__ is fixed at build time).
   const nativeBack = __NATIVE__ ? useNativeBack() : undefined;
+  // Native app: on-phone reminders kept in step with the plan and ticks.
+  const nativeHandlers = __NATIVE__ ? useNativeReminders(state) : undefined;
 
   if (!state || stack.length === 0) return null;
 
@@ -72,6 +76,23 @@ export function App() {
       if (stack.length <= 1) return false;
       back();
       return true;
+    };
+  }
+  if (nativeHandlers) {
+    nativeHandlers.current = {
+      // Done on a notification: open This week, then tick, so the highlighter stroke plays.
+      tick: (day) =>
+        setTimeout(
+          () =>
+            setState((prev) => {
+              if (!prev || prev.ticks.includes(day)) return prev;
+              const next = { ...prev, ticks: [...prev.ticks, day] };
+              saveState(next);
+              return next;
+            }),
+          400,
+        ),
+      open: go,
     };
   }
   const props: ScreenProps = { state, update, go };
@@ -103,10 +124,12 @@ export function App() {
         {screen === 'this_week' && <ThisWeek {...props} />}
         {screen === 'trial_checkin' && <TrialCheckin {...props} />}
         {screen === 'help' && <Help />}
+        {__NATIVE__ && screen === 'reminders' && <Reminders {...props} />}
+        {__NATIVE__ && screen === 'settings' && <Settings {...props} />}
         {!BUILT.has(screen) && <Placeholder screen={screen} />}
       </main>
 
-      {showTestMenu && <TestMenu current={screen} go={go} />}
+      {showTestMenu && <TestMenu current={screen} go={go} state={state} update={update} />}
     </div>
   );
 }
@@ -120,10 +143,48 @@ function useNativeBack() {
   return ref;
 }
 
-const BUILT = new Set<Screen>(['welcome', 'age', 'pick_strategy', 'how', 'calendar', 'this_week', 'trial_checkin', 'help']);
+/**
+ * Native app: once the saved state is loaded, set up the notification channels and
+ * what Done and taps do, then keep pending notifications in step after every change
+ * and whenever the app comes back to the front (docs/native-notifications.md, Part 3).
+ */
+function useNativeReminders(state: AppState | null) {
+  const handlers = useRef<import('./native').NotificationHandlers | null>(null);
+  const latest = useRef(state);
+  latest.current = state;
+  const loaded = !!state;
+  useEffect(() => {
+    if (!loaded) return;
+    let off: (() => void) | undefined;
+    void import('./native').then(async (native) => {
+      await native.initNotifications({
+        tick: (day) => handlers.current?.tick(day),
+        open: (s) => handlers.current?.open(s),
+      });
+      off = native.onResume(() => latest.current && void native.syncNotifications(latest.current));
+    });
+    return () => off?.();
+  }, [loaded]);
+  useEffect(() => {
+    if (state) void import('./native').then((native) => native.syncNotifications(state));
+  }, [state]);
+  return handlers;
+}
+
+const BUILT = new Set<Screen>([
+  'welcome',
+  'age',
+  'pick_strategy',
+  'how',
+  'calendar',
+  'this_week',
+  'trial_checkin',
+  'help',
+  ...(__NATIVE__ ? (['reminders', 'settings'] as const) : []),
+]);
 
 /** Temporary: lets us jump to any screen while the app is being built. */
-function TestMenu({ current, go }: { current: Screen; go: (s: Screen) => void }) {
+function TestMenu({ current, go, state, update }: { current: Screen; go: (s: Screen) => void } & Omit<ScreenProps, 'go'>) {
   const reset = async () => {
     await deleteEverything();
     window.location.reload();
@@ -150,6 +211,55 @@ function TestMenu({ current, go }: { current: Screen; go: (s: Screen) => void })
           </button>
         </li>
       </ul>
+      {__NATIVE__ && <NativeTestTools state={state} update={update} />}
     </details>
+  );
+}
+
+/** Debug builds of the native app: see and nudge the pending reminders. */
+function NativeTestTools({ state, update }: Omit<ScreenProps, 'go'>) {
+  const t = ui.test_menu_native;
+  const [pending, setPending] = useState<import('./native').PendingInfo[] | null>(null);
+  const [moved, setMoved] = useState(false);
+  const refresh = async () => setPending(await (await import('./native')).pendingReminders());
+  useEffect(() => {
+    void refresh();
+  }, [state]);
+  const moveToday = async () => {
+    await (await import('./native')).copyTodaysReminders(state);
+    setMoved(true);
+    await refresh();
+  };
+  return (
+    <div class="dev-tools">
+      <p class="dev-title">{t.pending_title}</p>
+      {pending && pending.length === 0 && <p class="note small">{t.pending_none}</p>}
+      <ul>
+        {pending?.map((p) => (
+          <li key={p.id} class="note small">
+            {p.at} · {p.kind} · {p.title}
+          </li>
+        ))}
+      </ul>
+      <button type="button" class="link-button" onClick={refresh}>
+        {t.refresh}
+      </button>
+      <button type="button" class="link-button" onClick={moveToday}>
+        {t.move_today}
+      </button>
+      {moved && <p class="note small">{t.moved}</p>}
+      <p class="dev-title">{t.mode_title}</p>
+      {(['notifications', 'calendar', 'none'] as const).map((m) => (
+        <button
+          key={m}
+          type="button"
+          class="link-button"
+          aria-pressed={state.reminders === m}
+          onClick={() => update({ reminders: m })}
+        >
+          {experience.settings_native.modes[m]}
+        </button>
+      ))}
+    </div>
   );
 }

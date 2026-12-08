@@ -16,6 +16,8 @@ const config: CapacitorConfig = {
     // the env(safe-area-inset-*) padding in styles.css keeps the top bar and
     // buttons clear of the status and gesture bars.
     SystemBars: { insetsHandling: 'native', initialViewportFitValueHint: 'cover', style: 'DEFAULT' },
+    // Reminders (N3): status bar icon from android/app/src/main/res/drawable, tinted moss.
+    LocalNotifications: { smallIcon: 'ic_stat_littlesteps', iconColor: '#2F5F4F' },
   },
 };
 

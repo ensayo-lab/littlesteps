@@ -11,11 +11,12 @@
 // reminders.json > notifications), never from the parent's answers or "when"
 // words; src/discretion.test.ts checks them.
 
-import { reminders, type Timing } from './content';
+import { experience, fill, reminders, ui, type Timing } from './content';
 import { at } from './calendar';
 import { currentPlan, DEFAULT_REMINDER_PREFS, type AppState } from './state';
 import { moduleFor, trialContent } from './planText';
-import { iso } from './trial';
+import { fromIso, iso } from './trial';
+import type { Screen } from './navigation';
 
 export type NotificationKind = 'practice' | 'morning' | 'last_call' | 'situation' | 'checkin' | 'test';
 
@@ -105,6 +106,48 @@ export function plannedNotifications(state: AppState, now: Date): PlannedNotific
   add('checkin', plan.checkinDate, checkinAt, 'reminders', checkin.title, checkin.notes, false);
 
   return out.filter((x) => x.at.getTime() > now.getTime()).sort((a, b) => a.at.getTime() - b.at.getTime());
+}
+
+/** The three reminder modes of the native app. Web values ('google', 'file', 'offer') mean "not chosen yet". */
+export type NativeMode = 'notifications' | 'calendar' | 'none';
+
+export function nativeMode(state: Pick<AppState, 'reminders'>): NativeMode | undefined {
+  const m = state.reminders;
+  return m === 'notifications' || m === 'calendar' || m === 'none' ? m : undefined;
+}
+
+/**
+ * Native app, after a plan is made: ask how to be reminded only while it isn't
+ * chosen yet (Part 4); afterwards follow the choice without asking again.
+ */
+export function afterPlanScreen(state: Pick<AppState, 'reminders'>): Screen {
+  const mode = nativeMode(state);
+  return mode === undefined ? 'reminders' : mode === 'calendar' ? 'calendar' : 'this_week';
+}
+
+const rn = experience.reminders_native;
+
+/** The Reminders screen's "exactly what you'd get" lines, worded per timing type. */
+export function reminderSummary(state: AppState): string[] {
+  const plan = currentPlan(state);
+  if (!plan) return [];
+  const timing: Timing = moduleFor(state).timing ?? 'fixed';
+  const prefs = state.reminderPrefs ?? DEFAULT_REMINDER_PREFS;
+  let first: string;
+  if (timing === 'watch') {
+    const morning =
+      prefs.morningNote && minutesOf(plan.time) - minutesOf(prefs.morningTime) >= n.morning_note_min_hours_before * 60;
+    first = fill(morning ? rn.watch : rn.watch_no_morning, { time: plan.time });
+  } else if (timing === 'situation') {
+    const m = minutesOf(plan.time) - n.situation_minutes_before;
+    const time = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    first = fill(rn.situation, { time });
+  } else {
+    first = fill(rn.fixed, { time: plan.time });
+  }
+  const checkinDay = ui.weekdays[fromIso(plan.checkinDate).getDay()];
+  const checkin = fill(plan.rhythm === 'weekly' ? rn.checkin_weekly : rn.checkin, { checkin_day: checkinDay });
+  return [first, checkin, rn.ticked];
 }
 
 /** "Send a test reminder" (Settings, N3): about 10 seconds after `now`. */
