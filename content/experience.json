@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "status": "draft",
   "locale": "en",
   "description": "All the text for the journey around the modules: welcome, planning the week, the practice partner, the weekly loop, coming back after a gap, and finishing. See docs/design-rationale.md for why each part exists.",
@@ -14,10 +14,12 @@
     "cta": "Let's start"
   },
   "plan_screen": {
+    "not_in_use": "Not shown in the app: text from the earlier four-week design, kept for later and to be rewritten when this part is built. Leave out of content reviews.",
     "intro": "Here's your plan for the next four weeks. You can always revisit any module later.",
     "week1_framing": "Week 1 is small on purpose. A few good minutes together makes everything else easier."
   },
   "setup_week": {
+    "not_in_use": "Not shown in the app: text from the earlier four-week design, kept for later and to be rewritten when this part is built. Leave out of content reviews.",
     "intro": "Three quick choices to make this week easier. All optional.",
     "practice_plan": {
       "title": "When will you practise?",
@@ -117,6 +119,7 @@
     "settings_link": "Reminders and settings"
   },
   "after_checkin": {
+    "not_in_use": "Not shown in the app: text from the earlier four-week design, kept for later and to be rewritten when this part is built. Leave out of content reviews.",
     "adaptation": "Message and options from routing.json > weekly_adaptation.",
     "preview_title": "Coming up next week",
     "preview_body": "{next_module_title}: {next_module_teaser}",
@@ -124,6 +127,7 @@
     "repeat_preview": "Next week: {module_title} again{short_suffix}. Same skill, more practice."
   },
   "welcome_back": {
+    "not_in_use": "Not shown in the app: text from the earlier four-week design, kept for later and to be rewritten when this part is built. Leave out of content reviews.",
     "trigger": "On opening the app when the check-in has been due for more than 7 days, or the app hasn't been opened for 10 days or more.",
     "title": "Welcome back",
     "body": "Life gets busy. Pick up wherever suits you.",
@@ -144,6 +148,7 @@
     "never_show": "Never show missed weeks, overdue counts or 'you're behind'. The plan simply resumes from where the parent is."
   },
   "completion": {
+    "not_in_use": "Not shown in the app: text from the earlier four-week design, kept for later and to be rewritten when this part is built. Leave out of content reviews.",
     "trigger": "After the check-in of the last module in the plan.",
     "title": "You've finished your four weeks",
     "body": "That's a real achievement. The skills keep working as you keep using them. All six modules are here whenever you want them.",
@@ -165,6 +170,7 @@
     "note": "Finishing counts as success. Don't suggest restarting or keep prompting after 'I'm done for now'."
   },
   "usage_log": {
+    "not_in_use": "Not shown in the app: text from the earlier four-week design, kept for later and to be rewritten when this part is built. Leave out of content reviews.",
     "description": "A local, private event log so testers can choose to share how they used the app (via export). Never sent automatically.",
     "events": [
       "welcome_completed",
@@ -208,7 +214,7 @@
       ],
       "recommended": "m2_praise",
       "recommended_label": "Recommended start",
-      "recommended_note": "Praise with a small reward has the strongest evidence of any part of parenting programmes. It takes a few minutes and fits into the day.",
+      "recommended_note": "Praise with a small reward is one of the things that helps most in parenting programmes. It takes a few minutes and fits into the day.",
       "options_note": "Round 1 shows these three. Later picks come from suggestSkills (src/journey.ts).",
       "next_title": "Pick your next skill",
       "next_intro": "Each one builds on what you've practised so far.",
@@ -218,7 +224,7 @@
       "practised_label": "Practised before",
       "keep_link": "Or keep practising {skill}",
       "reasons": {
-        "evidence": "Of the skills you haven't tried yet, this one has the strongest evidence.",
+        "evidence": "Of the skills you haven't tried yet, studies suggest this one is the best place to start.",
         "builds_on": "Builds on {skill}, which you've practised.",
         "after_parent": "After a skill just for you, one to do with your child."
       }
@@ -334,7 +340,7 @@
         "value": "pushback",
         "label": {
           "4-9": "Ideas for when my child pushes back",
-          "10-16": "Ideas for when my teen pushes back"
+          "10-16": "Ideas for when my child pushes back"
         }
       },
       {

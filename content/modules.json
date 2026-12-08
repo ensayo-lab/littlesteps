@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "status": "draft",
   "locale": "en",
   "review_note": "DRAFT written from the common components of evidence-based parent training (see docs/sources.md), updated on 7 Dec 2026 from the literature review 'LittleSteps: evidence check of current content and strategies to add'. Must be reviewed by a psychologist before any use beyond the private friend test. The evidence for ages 10-16 is much thinner than for younger children.",
@@ -20,7 +20,7 @@
       "how_it_works": "Attention is a strong reward for children. Regular warm attention that doesn't depend on behaviour reduces the need to get attention through misbehaviour, and makes your child more willing to cooperate when you ask for something. It's the groundwork that makes praise and rewards work.",
       "bands": {
         "4-9": {
-          "why": "Children who often hear 'no' and 'stop' can start to feel they're always in trouble. A few minutes a day of relaxed attention refills that account. It makes your child more willing to listen later, and it's the skill that proven parenting programmes teach first.",
+          "why": "Children who often hear 'no' and 'stop' can start to feel they're always in trouble. A few minutes a day of relaxed attention refills that account. It makes your child more willing to listen later, and many well-tested parenting programmes start with it.",
           "example": "Your child builds a tower. Instead of suggesting where the next block goes, you say: 'You're putting the red one on top. It's getting really tall!'",
           "exercise": [
             "Do it at the time you planned. A few minutes is enough to start.",
@@ -37,15 +37,15 @@
           ]
         },
         "10-16": {
-          "why": "Teenagers pull away from adults as part of growing up, but they still need to feel their parent is on their side. Regular, low-pressure time together keeps that connection. It also makes difficult conversations easier when they come.",
-          "example": "Your teen is playing a game. You ask: 'Can you show me how this works?' Then you mostly listen, even if the game isn't your thing.",
+          "why": "As children get older, they pull away from adults as part of growing up, but they still need to feel their parent is on their side. Regular, low-pressure time together keeps that connection. It also makes difficult conversations easier when they come.",
+          "example": "Your child is playing a game. You ask: 'Can you show me how this works?' Then you mostly listen, even if the game isn't your thing.",
           "exercise": [
-            "A few times this week, spend 10-15 minutes on something your teen chooses: a walk, cooking, a show, a game.",
+            "At your planned times, spend about 10 minutes on something your child chooses: a walk, cooking, a show, a game.",
             "Ask them what they'd like to do. Let it be their pick.",
             "Listen more than you talk. Leave advice, school and chores for another time.",
             "If they share something, thank them for telling you, even if you'd react differently."
           ],
-          "short_exercise": "At your planned times, join something your teen is already doing for 10 minutes, and mostly listen.",
+          "short_exercise": "At your planned times, join something your child is already doing for 10 minutes, and mostly listen.",
           "when_it_doesnt_work": [
             "If they say no, don't push. Offer again another day, or join something they already do.",
             "Car journeys and cooking together are good for talking without eye contact.",
@@ -69,12 +69,12 @@
             "event_notes": "Let them choose. Follow their lead and describe what they do. Three minutes is enough."
           },
           "preview": "5 minutes of play your child chooses. You follow their lead and say out loud what they're doing. No teaching, no correcting, no screens.",
-          "why_short": "Regular, easy-going attention makes children more willing to listen later. It's the skill proven parenting programmes teach first.",
+          "why_short": "Regular, easy-going attention makes children more willing to listen later. Many well-tested parenting programmes start with it.",
           "when_hint": "Pick a time when your child is usually at home and you're not rushing.",
           "first_time": "Tell your child: 'I'd like 5 minutes just with you. You choose what we do.'"
         },
         "10-16": {
-          "question": "When could you spend 10 minutes with your teen on something they choose?",
+          "question": "When could you spend 10 minutes with your child on something they choose?",
           "minutes": 10,
           "event_title": "Coach: 10 min together",
           "event_notes": "Join something they pick. Listen more than you talk. No advice, school or chores.",
@@ -83,9 +83,9 @@
             "event_title": "Coach: 5 min together",
             "event_notes": "Join something they pick for five minutes. Listen more than you talk."
           },
-          "preview": "10 minutes joining something your teen chooses: a walk, cooking, a show, a game. You mostly listen. No advice, school or chores.",
-          "why_short": "Teens still need to feel you're on their side. Low-pressure time together keeps that connection and makes harder conversations easier.",
-          "when_hint": "Pick a time when your teen is usually around and not rushing off.",
+          "preview": "10 minutes joining something your child chooses: a walk, cooking, a show, a game. You mostly listen. No advice, school or chores.",
+          "why_short": "Children this age still need to feel you're on their side. Low-pressure time together keeps that connection and makes harder conversations easier.",
+          "when_hint": "Pick a time when your child is usually around and not rushing off.",
           "first_time": "Ask them: 'I'd like to spend a bit of time on something you choose. What would you pick?'"
         }
       }
@@ -102,7 +102,7 @@
       "summary": "Say exactly what went right, and link one everyday task to a small reward: 'when..., then...'.",
       "teaser": "Saying what went right, plus one small 'when..., then...' reward a day.",
       "fit": "Good if you want something quick that fits into everyday tasks, like getting dressed or getting ready for bed.",
-      "how_it_works": "Behaviour followed by something pleasant becomes more likely; psychologists call this reinforcement. Across many studies of parenting programmes, praise together with small rewards is one of the parts most clearly linked to better behaviour. Saying what the behaviour was tells your child what to repeat.",
+      "how_it_works": "Behaviour followed by something pleasant becomes more likely; psychologists call this reinforcement. Many studies of parenting programmes found that praise together with small rewards is one of the things that helps most. Saying what the behaviour was tells your child what to repeat.",
       "variant_test": {
         "id": "m2_order",
         "variants": [
@@ -131,7 +131,7 @@
           ]
         },
         "10-16": {
-          "why": "Teenagers hear a lot about what's going wrong. Noticing what they did well, briefly and specifically, tells them what you value. Linking a small privilege to a task ('when..., then...') is fairer and calmer than arguing about it each time.",
+          "why": "Children this age hear a lot about what's going wrong. Noticing what they did well, briefly and specifically, tells them what you value. Linking a small privilege to a task ('when..., then...') is fairer and calmer than arguing about it each time.",
           "example": "You say: 'When the dishwasher's emptied, then I'll give you the lift to Sam's.' Afterwards: 'Thanks for doing that without a reminder.'",
           "exercise": [
             "Pick one everyday responsibility you'd like to see more of.",
@@ -160,12 +160,12 @@
             "event_notes": "Say one specific good thing you noticed. One sentence is enough."
           },
           "preview": "Once a day, one small deal: 'When your teeth are brushed, then we'll read your story.' When it's done, say what they did and keep your side straight away.",
-          "why_short": "Children repeat what pays off. Praise plus a small, quick reward is the part of parenting programmes with the strongest evidence.",
+          "why_short": "Children repeat what pays off. In many studies, praise plus a small, quick reward is one of the things that helps most.",
           "when_hint": "Pick a time with an everyday task in it, like getting dressed, tidying up or getting ready for bed.",
           "first_time": "Pick one task and one small reward that's part of the day anyway: a story, a game, choosing the music."
         },
         "10-16": {
-          "question": "When could you make one 'when..., then...' deal with your teen?",
+          "question": "When could you make one 'when..., then...' deal with your child?",
           "minutes": 5,
           "event_title": "Coach: one when-then deal",
           "event_notes": "One deal: 'When..., then...' with something already wanted that day. Afterwards, one sentence on what was done well.",
@@ -175,7 +175,7 @@
             "event_notes": "Say one specific good thing you noticed. One sentence is enough."
           },
           "preview": "Once a day, link one small privilege to one task: 'When the dishwasher's emptied, then I'll give you the lift.' Afterwards, one sentence on what they did well.",
-          "why_short": "Teens respond to fair deals. Praise plus a small, quick reward is the part of parenting programmes with the strongest evidence.",
+          "why_short": "Children this age respond to fair deals. In many studies, praise plus a small, quick reward is one of the things that helps most.",
           "when_hint": "Pick a time when there's usually a task to do and something they want next.",
           "first_time": "Think of one task and one thing they already want that day: screen time, a lift, choosing dinner."
         }
@@ -211,7 +211,7 @@
           ]
         },
         "10-16": {
-          "why": "Teenagers push back more against rules they had no say in. Agreeing a few clear rules and routines together, and writing them down, means fewer daily battles. It also means less nagging: the agreement does the reminding.",
+          "why": "Older children push back more against rules they had no say in. Agreeing a few clear rules and routines together, and writing them down, means fewer daily battles. It also means less nagging: the agreement does the reminding.",
           "example": "At a calm moment: 'Mornings have been stressful for both of us. What would make them easier?' Agree together: 'Phone charges in the kitchen overnight; bag packed the night before.'",
           "exercise": [
             "Pick a calm moment (not right after a conflict) to talk.",
@@ -240,7 +240,7 @@
       "title": "Rewards and consistency",
       "summary": "Make good behaviour pay off, and respond the same way each time.",
       "teaser": "A points chart or a fair deal, used the same way all week.",
-      "how_it_works": "Some children are moved less by distant rewards ('you'll be glad later') and need encouragement that is frequent and immediate. A chart or deal makes the reward visible and quick. Consistency makes the rule predictable, so testing it stops paying off. Praise plus rewards, used the same way every time, is among the best-supported parts of parenting programmes.",
+      "how_it_works": "Some children are moved less by distant rewards ('you'll be glad later') and need encouragement that is frequent and immediate. A chart or deal makes the reward visible and quick. Consistency makes the rule predictable, so testing it stops paying off. Praise plus rewards, used the same way every time, is one of the things that helps most in parenting programmes.",
       "bands": {
         "4-9": {
           "why": "Some children need more frequent and more immediate encouragement than others to keep going with things they find hard. A simple point or sticker chart makes progress visible and rewarding. It works best when every adult involved uses it the same way, every time.",
@@ -260,10 +260,10 @@
           "co_parent_step": "If another adult cares for the child, agree on the chart together so you both use it the same way."
         },
         "10-16": {
-          "why": "Teenagers respond well to fair deals. Linking privileges they care about (screen time, outings, a lift to a friend's) to responsibilities they agreed to is clearer and calmer than arguing every time. Consistency is key: the same deal, applied the same way, by every adult.",
+          "why": "Children this age respond well to fair deals. Linking privileges they care about (screen time, outings, a lift to a friend's) to responsibilities they agreed to is clearer and calmer than arguing every time. Consistency is key: the same deal, applied the same way, by every adult.",
           "example": "'When your homework is done and your room is tidy, you can have your phone until 9:30 on school nights.'",
           "exercise": [
-            "Together, list 2-3 privileges your teen values and 2-3 responsibilities you'd like them to take on.",
+            "Together, list 2-3 privileges your child values and 2-3 responsibilities you'd like them to take on.",
             "Agree a simple 'when you..., then you can...' deal, and write it down.",
             "Apply it every time this week, calmly and without lectures.",
             "Review together at the end of the week."
@@ -290,7 +290,7 @@
             "event_notes": "One point straight away for the one thing on the chart."
           },
           "preview": "Make a simple chart together for one or two things, like getting into pyjamas when asked. A point or sticker straight away each time, with a few words on what they did. A few points add up to a small reward.",
-          "why_short": "Praise plus rewards is the part of parenting programmes with the strongest evidence. A chart makes it visible, and using it the same way every day makes it work.",
+          "why_short": "Praise plus rewards is one of the things that helps most in parenting programmes. A chart makes it visible, and using it the same way every day makes it work.",
           "when_hint": "Pick a time when the chart's task usually happens, or when you're together to look at it.",
           "first_time": "Make the chart together at a calm moment and let your child decorate it. Agree the reward before you start."
         },
@@ -305,7 +305,7 @@
             "event_notes": "Keep the agreed deal today. One sentence, no lecture."
           },
           "preview": "Agree one 'when you..., then you can...' deal for the week together and write it down. Apply it the same way every day, without lectures. Look at it together at the weekly check-in.",
-          "why_short": "Teens respond well to fair deals they helped make. Rewards used the same way every time are among the best-supported parts of parenting programmes.",
+          "why_short": "Children this age respond well to fair deals they helped make. Rewards used the same way every time are one of the things that help most.",
           "when_hint": "Pick a time when the deal usually comes up, like after school or before screen time.",
           "first_time": "Sit down together at a calm moment and write the deal down. Agree it with any other adult involved first."
         }
@@ -328,21 +328,23 @@
           "why": "Children often keep doing small annoying things because they get a big reaction. Ignoring minor attention-seeking on purpose takes the reward away. For a few serious behaviours, a short, calm time-out gives everyone a pause. Both work best when your child gets plenty of positive attention at other times, so do keep up special time and praise.",
           "example": "Your child whines for sweets. You calmly look away and carry on. When they stop and ask nicely, you turn back: 'Thank you for asking nicely. Not today, but we can have fruit.'",
           "exercise": [
-            "List minor behaviours to ignore on purpose (whining, sulking, rude noises) and 1-2 serious ones for time-out (hitting, breaking things).",
+            "List minor behaviours to ignore on purpose (whining, pestering, rude noises) and 1-2 serious ones for time-out (hitting, breaking things).",
             "Ignoring: look away, stay calm, say nothing. Give attention again the moment the behaviour stops.",
-            "Time-out: a boring but safe spot. Give one calm warning, then a few minutes (about one minute per year of age, up to five).",
+            "Time-out: a boring but safe spot, close to you. Give one calm warning, then a few minutes (about one minute per year of age, up to five).",
+            "Never lock a door or hold your child in place. Time-out is a short pause, not a way to scare.",
             "After time-out, no lecture. Move on, and praise the next good thing you see.",
             "Explain the plan to your child at a calm time before you start."
           ],
           "short_exercise": "Pick one minor behaviour (like whining) and calmly ignore it every time. Give attention again the moment it stops.",
           "when_it_doesnt_work": [
-            "Ignored behaviour often gets worse for a few days before it improves. That's a sign it's working. Stay steady.",
-            "Never ignore anything dangerous.",
+            "Ignored behaviour often gets worse for a few days before it gets better. That is normal and usually means it is working. Stay steady.",
+            "Ignore the behaviour, never the feeling. If your child is hurt, scared or really upset, comfort them. Never ignore anything dangerous.",
+            "If your child won't stay in time-out, don't force it or hold them. Stay calm and try again next time.",
             "If you feel too angry to stay calm, use your own pause first ('Staying calm yourself')."
           ]
         },
         "10-16": {
-          "why": "Harsh or surprise punishments tend to create resentment and secrecy in teenagers. Consequences that are announced in advance, linked to the rule, short and calmly applied are seen as fair, and they work better.",
+          "why": "Harsh or surprise punishments tend to create resentment and secrecy in older children. Consequences that are announced in advance, linked to the rule, short and calmly applied are seen as fair, and they work better.",
           "example": "The agreed rule is 'home by 9'. They come back at 9:45. Calmly: 'We agreed 9. So tomorrow you stay in, as we said.' No shouting, no extra punishments.",
           "exercise": [
             "For your agreed rules, agree the consequence in advance, together if possible.",
@@ -350,7 +352,7 @@
             "Apply them calmly and briefly. One sentence is enough.",
             "Afterwards, give a clean slate. Don't keep bringing it up."
           ],
-          "short_exercise": "For one rule you already have, agree the consequence with your teen in advance.",
+          "short_exercise": "For one rule you already have, agree the consequence with your child in advance.",
           "when_it_doesnt_work": [
             "If a consequence leads to a big argument, take a pause and come back to it later.",
             "If you're adding consequences on top of consequences, step back: aim for fewer, clearer rules.",
@@ -371,7 +373,7 @@
             "event_notes": "Small stuff: look away. The moment it stops, turn back warmly."
           },
           "preview": "Pick one small behaviour, like whining, and calmly look away every time. The moment it stops, give your attention back. For one or two serious ones, like hitting, a short time-out you've explained beforehand.",
-          "why_short": "A big reaction can keep small behaviours going. Planned ignoring and brief time-out are among the best-supported parts of parenting programmes, as long as there's plenty of warm attention the rest of the time.",
+          "why_short": "A big reaction can keep small behaviours going. Calmly ignoring the small stuff and a short time-out are among the things that help most, as long as there's plenty of warm attention the rest of the time.",
           "when_hint": "Pick a time when the small stuff often happens. The reminder is your cue to stay steady.",
           "first_time": "At a calm moment, explain the plan to your child. Expect a few harder days at first: that usually means it is starting to work."
         },
@@ -385,7 +387,7 @@
             "event_title": "Coach: as agreed",
             "event_notes": "The agreed step, in one short sentence. Then a clean slate."
           },
-          "preview": "For one rule you already have, agree the consequence with your teen in advance. If the rule is broken, apply it briefly and without shouting, then give a clean slate.",
+          "preview": "For one rule you already have, agree the consequence with your child in advance. If the rule is broken, apply it briefly and without shouting, then give a clean slate.",
           "why_short": "Consequences agreed in advance, short and linked to the rule, are seen as fair. They work best alongside plenty of positive time together.",
           "when_hint": "Pick a time when the rule usually matters, like coming home or screen time.",
           "first_time": "Pick a calm moment to agree the rule and the consequence together. Keep it short: a day, not a month."
@@ -408,7 +410,7 @@
       "how_it_works": "When we're angry, the thinking part of the brain gets less say and we react on autopilot. A short pause gives it time to catch up. Children also copy how we handle strong feelings, so your calm helps them learn theirs.",
       "bands": {
         "4-9": {
-          "why": "Parenting a child whose behaviour is hard is exhausting, and everyone loses their temper sometimes. Children learn how to handle feelings by watching us. A simple pause routine helps you respond the way you want to, and makes the other skills much easier to use.",
+          "why": "Parenting can be exhausting, and everyone loses their temper sometimes. Children learn how to handle feelings by watching us. A simple pause routine helps you respond the way you want to, and makes the other skills much easier to use.",
           "example": "Your child throws a toy across the room. You feel the anger rising. You stop, breathe out slowly three times, then say calmly: 'Toys are not for throwing. Please pick it up.'",
           "exercise": [
             "Notice your early warning signs (tight jaw, louder voice, hot face).",
@@ -425,8 +427,8 @@
           ]
         },
         "10-16": {
-          "why": "Arguments with teenagers can escalate fast, and both sides say things they regret. Staying calm doesn't mean giving in. It means you choose your response. Repairing after a conflict teaches your teen how to handle disagreements, and keeps the relationship strong.",
-          "example": "Your teen slams a door and shouts. You say: 'I can see you're really angry. I'm going to take a few minutes, and then we can talk.' Later you come back and listen first.",
+          "why": "Arguments with older children can escalate fast, and both sides say things they regret. Staying calm doesn't mean giving in. It means you choose your response. Repairing after a conflict teaches your child how to handle disagreements, and keeps the relationship strong.",
+          "example": "Your child slams a door and shouts. You say: 'I can see you're really angry. I'm going to take a few minutes, and then we can talk.' Later you come back and listen first.",
           "exercise": [
             "Notice your early warning signs in arguments.",
             "Practise a pause: name it ('I need a few minutes'), step away, breathe, then come back.",
@@ -436,7 +438,7 @@
           ],
           "short_exercise": "Once a day, even when calm, practise the pause: stop and breathe out slowly three times.",
           "when_it_doesnt_work": [
-            "If your teen follows you when you step away, say calmly that you'll talk in five minutes.",
+            "If your child follows you when you step away, say calmly that you'll talk in five minutes.",
             "Talk to someone you trust about how hard it is.",
             "If you often feel overwhelmed, hopeless or unsafe, tap Help."
           ]
@@ -507,15 +509,15 @@
           ]
         },
         "10-16": {
-          "why": "Teenagers often hide feelings or show them as anger. When you name what you see without judging or fixing, they feel taken seriously, and they're more likely to talk to you next time. Advice lands better once a teen feels understood.",
-          "example": "Your teen comes home and drops their bag with a bang. You say: 'Looks like today was rough. Want to tell me, or shall I leave you be for a bit?'",
+          "why": "Older children often hide feelings or show them as anger. When you name what you see without judging or fixing, they feel taken seriously, and they're more likely to talk to you next time. Advice lands better once they feel understood.",
+          "example": "Your child comes home and drops their bag with a bang. You say: 'Looks like today was rough. Want to tell me, or shall I leave you be for a bit?'",
           "exercise": [
-            "Once a day, when your teen seems upset, name what you see before giving advice.",
+            "Once a day, when your child seems upset, name what you see before giving advice.",
             "Keep it short and tentative: 'Sounds like that was really unfair.'",
             "Listen more than you talk. Ask if they want ideas before giving any.",
             "If a rule is involved, it still stands. Say both: 'I get it, and the rule stays.'"
           ],
-          "short_exercise": "Once a day, when your teen seems upset, name what you see before giving advice.",
+          "short_exercise": "Once a day, when your child seems upset, name what you see before giving advice.",
           "when_it_doesnt_work": [
             "If they say 'whatever', leave the door open: 'I'm around if you want to talk.'",
             "Side by side works better than face to face: in the car, cooking, walking.",
@@ -540,7 +542,7 @@
           "first_time": "Think of two or three feeling words that fit your child: cross, sad, worried, disappointed."
         },
         "10-16": {
-          "question": "When are tense moments most likely with your teen?",
+          "question": "When are tense moments most likely with your child?",
           "minutes": 5,
           "event_title": "Coach: name it first",
           "event_notes": "Before fixing anything, say what you see. Listen. Ideas only if wanted.",
@@ -549,8 +551,8 @@
             "event_title": "Coach: name it first",
             "event_notes": "Before fixing anything, say what you see."
           },
-          "preview": "Once a day, when your teen seems upset, name what you see first ('Sounds like that was unfair'), listen, and only then offer ideas, if they want them.",
-          "why_short": "Teens who feel understood talk more and argue less. Programmes teaching this are linked to fewer behaviour problems, though the evidence for teens is thinner.",
+          "preview": "Once a day, when your child seems upset, name what you see first ('Sounds like that was unfair'), listen, and only then offer ideas, if they want them.",
+          "why_short": "Children this age who feel understood talk more and argue less. Programmes teaching this are linked to fewer behaviour problems, though there is less research on older children.",
           "when_hint": "Pick a time when tense moments often come up, like after school or at dinner.",
           "first_time": "Decide on one short sentence to start with, like 'Sounds like today was rough.'"
         }
@@ -615,11 +617,11 @@
       "title": "Weekly family check-in",
       "summary": "15 minutes a week to look back together and agree one thing.",
       "teaser": "15 minutes a week: what went well, one agreement, one wish each.",
-      "fit": "Good if you want fewer daily arguments and more talking. Your teen gets a real say.",
-      "how_it_works": "Teens accept rules more when they had a say in them. A short, regular talk gives them that say, and lets you know what's going on through talking rather than checking up.",
+      "fit": "Good if you want fewer daily arguments and more talking. Your child gets a real say.",
+      "how_it_works": "Older children accept rules more when they had a say in them. A short, regular talk gives them that say, and lets you know what's going on through talking rather than checking up.",
       "bands": {
         "10-16": {
-          "why": "Knowing what's going on in your teen's life matters, but checking up tends to backfire. A short weekly talk at a set time keeps you in the loop and gives your teen a real say. Programmes that build positive family time have been linked to better outcomes for teens, though the evidence is still thin.",
+          "why": "Knowing what's going on in your child's life matters, but checking up tends to backfire. A short weekly talk at a set time keeps you in the loop and gives your child a real say. Programmes that build positive family time have been linked to better outcomes for older children, though there is still little research.",
           "example": "Sunday after dinner, 15 minutes. You start with what went well this week, then look at one agreement together. You end with: 'Anything you'd like from me this week?'",
           "exercise": [
             "Pick a set time each week, ideally after a meal or on a walk.",
@@ -649,9 +651,9 @@
             "event_notes": "What went well, and one agreement. 10 minutes."
           },
           "preview": "Once a week, 15 minutes together: what went well, one agreement to keep or change, and one thing each of you would like.",
-          "why_short": "Teens accept rules more when they had a say. A regular talk keeps you in the loop without checking up. The evidence for teens is still thin.",
+          "why_short": "Older children accept rules more when they had a say. A regular talk keeps you in the loop without checking up. There is still little research on this with older children.",
           "when_hint": "Pick a time you're usually both at home and not rushed, like after a weekend meal.",
-          "first_time": "Tell your teen what it is for and how long it takes, and let them pick the snack or the place."
+          "first_time": "Tell your child what it is for and how long it takes, and let them pick the snack or the place."
         }
       }
     },

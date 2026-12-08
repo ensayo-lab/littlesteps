@@ -13,7 +13,8 @@
     "build:native-release": "tsc --noEmit && vite build --mode native-release",
     "cap:sync": "npm run build:native && npx cap sync android",
     "android": "npx cap open android",
-    "apk:release": "npm run build:native-release && npx cap sync android && node scripts/gradle.mjs assembleRelease"
+    "apk:release": "npm run build:native-release && npx cap sync android && node scripts/gradle.mjs assembleRelease",
+    "review-pack": "node scripts/review-pack.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.1.1",
