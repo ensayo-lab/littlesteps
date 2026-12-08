@@ -1,4 +1,4 @@
-package io.github.ensayolab.littlesteps;
+package io.github.ensayolab.andami;
 
 import android.content.Intent;
 import android.provider.Settings;

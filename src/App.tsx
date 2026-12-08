@@ -105,6 +105,12 @@ export function App() {
             <ChevronLeft />
             {ui.back_button}
           </button>
+        ) : screen === 'welcome' ? (
+          // The subtitle stays inside the app (rule 8): only on Welcome, under the name.
+          <span class="brand">
+            <span class="app-name">{ui.app_short_name}</span>
+            <span class="app-subtitle">{ui.app_subtitle}</span>
+          </span>
         ) : (
           <span class="app-name">{ui.app_short_name}</span>
         )}

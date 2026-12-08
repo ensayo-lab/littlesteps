@@ -141,6 +141,12 @@ What changed in the rules:
 | --- | --- | --- | --- |
 | This week | A tick on a day after the round was planned but before its first day (for example the day of the fast start) shows as a filled "extra" mark in front of the round's marks; tapping it unticks it. It doesn't count towards the round or the check-in | A parent who starts straight away ticked and saw nothing happen, so the effort seemed lost | Rule 6 (only what was done is shown, never what wasn't); self-monitoring of what was done |
 
+### 2026-12-08: the name Andami (decided by Tim, branch `native`)
+
+| Journey step | Feature | Barrier it addresses / ingredient it uses | Evidence (short) |
+| --- | --- | --- | --- |
+| Everywhere | App name "Andami" by Ensayo Lab; subtitle "Little Steps for Families" only on Welcome, About and in the stores | A name on the home screen and next to notifications that hints at children or family can embarrass the parent; the store and the first screen still need to say who the app is for | Rule 8 and visual guideline 7; A9 in the deviation log |
+
 ### 2026-12-08: on-phone reminders in the native app (decided by Tim, branch `native`)
 
 From `docs/native-notifications.md`. N2 builds the plan (`src/notifications.ts`); the phone starts showing them in N3.

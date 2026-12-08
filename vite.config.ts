@@ -28,6 +28,14 @@ function productionCsp(): Plugin {
   };
 }
 
+// Page title from content/ui.json (rule 4), in dev and build.
+function appTitle(): Plugin {
+  return {
+    name: 'app-title',
+    transformIndexHtml: (html) => html.replace('%APP_NAME%', ui.app_name),
+  };
+}
+
 // Native app build (Capacitor, docs/native-notifications.md): `--mode native`
 // (debug, with the test menu) or `--mode native-release` (for testers).
 // Relative base, its own output folder and no service worker; same CSP.
@@ -51,6 +59,7 @@ export default defineConfig(({ command, isPreview, mode }) => ({
     },
   },
   plugins: [
+    appTitle(),
     productionCsp(),
     !isNativeMode(mode) && VitePWA({
       registerType: 'autoUpdate',

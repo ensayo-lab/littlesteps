@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import modules from '../content/modules.json';
 import reminders from '../content/reminders.json';
+import ui from '../content/ui.json';
 import { googleCalendarUrl, planEvents } from './calendar';
 import { eventsFor } from './planText';
 import { fromIso, makePlan } from './trial';
@@ -13,7 +14,12 @@ import { DEFAULT_STATE } from './state';
 // Words that would tell an outsider this is about a child, family life,
 // behaviour, parenting, emotions or health.
 const REVEALING =
-  /\b(child|children|kids?|son|daughter|teen\w*|toddler|baby|family|parent\w*|mum|mom|dad|behavio\w*|tantrums?|outbursts?|discipline|punish\w*|consequences?|rewards?|shout\w*|yell\w*|anger|angry|temper|stress\w*|anxi\w*|calm\w*|therapy|adhd|diagnos\w*|symptoms?|disorder|treatment|praise|special needs|feelings?|emotion\w*|upset\w*|stickers?|bedtime|teeth)\b/i;
+  /\b(child|children|kids?|son|daughter|teen\w*|toddler|baby|famil(?:y|ies)|parent\w*|mum|mom|dad|behavio\w*|tantrums?|outbursts?|discipline|punish\w*|consequences?|rewards?|shout\w*|yell\w*|anger|angry|temper|stress\w*|anxi\w*|calm\w*|therapy|adhd|diagnos\w*|symptoms?|disorder|treatment|praise|special needs|feelings?|emotion\w*|upset\w*|stickers?|bedtime|teeth)\b/i;
+
+// The app's name and subtitle never leave the app in text the app writes:
+// the phone already shows the name next to a notification, and the subtitle
+// ("... for Families") would tell an outsider what the app is about.
+const BRAND = new RegExp(`${ui.app_name}|${ui.app_subtitle}|little ?steps`, 'i');
 
 type Trial = {
   event_title: string;
@@ -52,6 +58,7 @@ describe('rule 8: discreet calendar text', () => {
     it(`${t.where}: title and notes reveal nothing to outsiders`, () => {
       expect(t.title).not.toMatch(REVEALING);
       expect(t.notes).not.toMatch(REVEALING);
+      expect(t.title + ' ' + t.notes).not.toMatch(BRAND);
     });
     if (t.title) {
       it(`${t.where}: title is short and starts with "Coach:" so the parent recognises it`, () => {
@@ -104,6 +111,7 @@ describe('rule 8: tailoring answers never reach calendar text', () => {
       const events = eventsFor({ ...state, moduleId, ageBand } as never, plan);
       const out = JSON.stringify(events) + events.map((e) => googleCalendarUrl(e, 'Europe/Madrid')).join(' ');
       expect(out).not.toMatch(/ZZ\w+ZZ/);
+      expect(out).not.toMatch(BRAND);
     });
   }
 
@@ -119,6 +127,7 @@ describe('rule 8: tailoring answers never reach calendar text', () => {
       expect(list.length).toBeGreaterThan(0);
       const out = JSON.stringify([...list, testNotification(new Date(2026, 10, 25, 12))]);
       expect(out).not.toMatch(/ZZ\w+ZZ/);
+      expect(out).not.toMatch(BRAND);
       for (const x of list) {
         expect(x.title, x.kind).not.toMatch(REVEALING);
         expect(x.body, x.kind).not.toMatch(REVEALING);

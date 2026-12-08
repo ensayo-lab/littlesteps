@@ -27,7 +27,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 | A5 | Saved data from the first fast start discarded | Data ownership | Closed (one-off), confirmed by Tim |
 | A6 | Fast start instead of the full intake | Design rationale | Open, review after friend test |
 | A8 | "Missed a day?" kept in special time tips | 6 (wording) | Closed 2 Dec 2026: wording rule changed |
-| A9 | App name "LittleSteps" on the home screen | 8, visual guideline 7 | Open, review after friend test |
+| A9 | App name on the home screen ("Andami", before "LittleSteps") | 8, visual guideline 7 | Partly resolved 8 Dec 2026 (native app); web app still "LittleSteps"; review after the first tester round |
 | B1 | Hosting on GitHub Pages | 1 | Open, tell testers |
 | B2 | Public repository | Privacy of the maker | Accepted |
 | B3 | GitHub user ID looked up via GitHub's API | 1 (in spirit) | Closed (one-off) |
@@ -115,7 +115,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Review:** With the professional content review (B4).
 - **Closed, 2 Dec 2026:** Tim relaxed the wording rule. Everyday words like "hard" or "missed a day" are now allowed where people would naturally say them, as long as the text never judges, never counts what wasn't done, and follows the word with normalising or a next step (rule 6 in `CLAUDE.md`, wording principle 5 in `docs/checkin-tailoring.md`). This line meets the new rule, so it is no longer a deviation. The overall tone still goes to the professional content review (B4).
 
-### A9. App name "LittleSteps" on the home screen
+### A9. App name on the home screen ("Andami", before "LittleSteps")
 
 - **What:** The app is called "LittleSteps" (before: "Coach" on the home screen and in the top bar, "Everyday Behaviour Coach" as the full name). The name shows on the home-screen icon, in the app switcher, the browser tab, the install prompt and the web address (`ensayo-lab.github.io/littlesteps/`).
 - **Guidelines bent:** Rule 8 (anything that shows outside the app looks ordinary to an outsider) and visual guideline 7 ("neutral app name and icon"). "Little" can hint at young children to someone glancing at the phone.
@@ -123,6 +123,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Risk minimised by:** The name says nothing about behaviour, parenting, health or a particular child, and also reads as "small steps" in any habit. Calendar entries keep "Coach: " plus the activity, so nothing on the lock screen or in a shared calendar carries the app name (rule 8 and `src/discretion.test.ts` unchanged). The icon is abstract and neutral: four dots that grow as they rise, the first ones on a highlighter stroke (new icon, Tim, 5 Dec 2026), nothing about children or family. Calendar notes still say "Open the coach app".
 - **Decided by:** Tim, 5 Dec 2026.
 - **Review:** After the friend test: ask testers whether the name on their home screen felt fine to them, or would feel awkward if someone else saw it.
+- **Update, 8 Dec 2026 (branch `native`):** Tim renamed the app to **Andami**, by the organisation **Ensayo Lab**, with the subtitle **"Little Steps for Families"**. Andami is a made-up word that says nothing about children, family or behaviour, so the part of this deviation that came from "Little" on the home screen is resolved for the native app. The subtitle does name the topic, so it stays inside the app and the stores: on the Welcome screen (under the name in the top bar), later on About, and in the store listings (App Store subtitle, opening of the Play short description). It never appears on the home screen, in notifications, calendar entries, file names or anything shared; `src/discretion.test.ts` checks that neither the name nor the subtitle (nor "LittleSteps") reaches calendar or notification text. Store pages are public and anyone searching can read the subtitle, but finding the app on a phone shows only "Andami". Android itself shows the app name next to each notification, which is why the name, not the subtitle, has to be the neutral one. The live web app on `main` and the repository (`ensayo-lab/littlesteps`, web address `/littlesteps/`) keep the old name until after the friend test: renaming the repository changes the address and would break the friends' installed web app. Before registering: check that "Andami" is free on Google Play and the App Store and do a quick trademark search (EUIPO; Spain and Latin America for the Spanish version). Review the subtitle's wording with testers in the first tester round.
 
 ### A10. Notifications show text outside the app (native app)
 
@@ -145,6 +146,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Risk minimised by:** Only the app's own files are fetched: no cookies, accounts, analytics or third-party scripts. After the first visit, the app works fully offline. Nothing the parent enters is ever part of these requests.
 - **Decided by:** Original kit.
 - **Review:** Say this plainly on the About and privacy screen (still to build) and in the tester onboarding note. Consider other hosting before any public launch.
+- **Update, 8 Dec 2026:** The native app (Andami) is not downloaded from GitHub Pages: testers install an APK, later the stores. The stores will show "Ensayo Lab" as the developer, and Google Play and Apple see who installs the app (their own accounts and policies, not ours). Write this into the store privacy labels and the tester note (N4b).
 
 ### B2. Public repository
 
@@ -154,6 +156,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Risk minimised by:** Commits use GitHub's private "noreply" address, so Tim's email isn't published. Testers' data never leaves their phones, so it can't end up in the repository.
 - **Decided by:** Original kit (public repository); noreply address agreed by Tim, 22 Nov 2026; move to the `ensayo-lab` organisation decided by Tim, 5 Dec 2026.
 - **Review:** Before adding interview notes or tester feedback anywhere: keep them out of the repository.
+- **Update, 8 Dec 2026:** The app is now called Andami (A9); the repository keeps the name `ensayo-lab/littlesteps` until after the friend test. Store listings will name Ensayo Lab as the developer and need a public contact address and privacy policy: use an Ensayo Lab address, never Tim's personal one.
 
 ### B3. GitHub user ID looked up via GitHub's API
 

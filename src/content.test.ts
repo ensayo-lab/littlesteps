@@ -85,6 +85,13 @@ describe('content', () => {
     }
   });
 
+  it('has an app name for the home screen and a subtitle that fits the App Store (30 characters)', () => {
+    expect(ui.app_short_name.length).toBeGreaterThan(0);
+    expect(ui.app_short_name.length).toBeLessThanOrEqual(12);
+    expect(ui.app_subtitle.length).toBeGreaterThan(0);
+    expect(ui.app_subtitle.length).toBeLessThanOrEqual(30);
+  });
+
   it('has every notification text, with short titles and channel names', () => {
     const n = reminders.notifications;
     for (const t of [n.last_call, n.test]) {

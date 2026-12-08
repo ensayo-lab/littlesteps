@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">LittleSteps</string>
-    <string name="title_activity_main">LittleSteps</string>
-    <string name="package_name">io.github.ensayolab.littlesteps</string>
-    <string name="custom_url_scheme">io.github.ensayolab.littlesteps</string>
+    <string name="app_name">Andami</string>
+    <string name="title_activity_main">Andami</string>
+    <string name="package_name">io.github.ensayolab.andami</string>
+    <string name="custom_url_scheme">io.github.ensayolab.andami</string>
 </resources>

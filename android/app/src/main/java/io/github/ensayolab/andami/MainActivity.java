@@ -1,4 +1,4 @@
-package io.github.ensayolab.littlesteps;
+package io.github.ensayolab.andami;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

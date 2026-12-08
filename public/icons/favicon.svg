@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- LittleSteps, simplified for small sizes: the steps taken on the highlighter, the next one plain. Colours from src/styles.css. -->
+  <!-- Andami icon, simplified for small sizes: the steps taken on the highlighter, the next one plain. Colours from src/styles.css. -->
   <style>
     .tile { fill: #F6F7F4; }
     .stroke { stroke: #F5D76E; }

@@ -159,6 +159,9 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   gap: 12px;
 }
 .app-name { font-family: var(--font-serif); font-size: 19px; font-weight: 600; color: var(--moss); }
+.brand { display: flex; flex-direction: column; padding: 6px 0; }
+.brand .app-name { line-height: 24px; }
+.app-subtitle { font-family: var(--font-serif); font-style: italic; font-size: 14px; line-height: 20px; color: var(--ink-soft); }
 .back { display: inline-flex; align-items: center; gap: 2px; margin-left: -6px; font-size: 16px; }
 
 /* Help: present on every screen, never competing with the primary button. */

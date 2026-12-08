@@ -1,4 +1,4 @@
-# Generates the PNG app icons in public/icons from the LittleSteps icon
+﻿# Generates the PNG app icons in public/icons from the Andami icon
 # (design canvas "LittleSteps & Ensayo Lab: icon ideas", direction B).
 # Colours are the light tokens in src/styles.css: paper, highlighter, moss.
 # Also writes the Android launcher icons (android/app/src/main/res/mipmap-*).

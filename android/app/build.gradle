@@ -16,13 +16,13 @@ if (keystorePropsFile.exists()) {
     keystorePropsFile.withInputStream { keystoreProps.load(it) }
 }
 def signingValue = { String key, String env -> keystoreProps.getProperty(key) ?: System.getenv(env) }
-def releaseStoreFile = signingValue('storeFile', 'LITTLESTEPS_STORE_FILE')
+def releaseStoreFile = signingValue('storeFile', 'ANDAMI_STORE_FILE')
 
 android {
-    namespace = "io.github.ensayolab.littlesteps"
+    namespace = "io.github.ensayolab.andami"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.ensayolab.littlesteps"
+        applicationId "io.github.ensayolab.andami"
         minSdkVersion rootProject.ext.minSdkVersion
         // Raise versionCode by one for every tester build, and set versionName
         // to match (testers install updates over the old app; never uninstall).
@@ -39,9 +39,9 @@ android {
         release {
             if (releaseStoreFile) {
                 storeFile = rootProject.file(releaseStoreFile)
-                storePassword = signingValue('storePassword', 'LITTLESTEPS_STORE_PASSWORD')
-                keyAlias = signingValue('keyAlias', 'LITTLESTEPS_KEY_ALIAS')
-                keyPassword = signingValue('keyPassword', 'LITTLESTEPS_KEY_PASSWORD')
+                storePassword = signingValue('storePassword', 'ANDAMI_STORE_PASSWORD')
+                keyAlias = signingValue('keyAlias', 'ANDAMI_KEY_ALIAS')
+                keyPassword = signingValue('keyPassword', 'ANDAMI_KEY_PASSWORD')
             }
         }
     }
