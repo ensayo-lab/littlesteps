@@ -8,7 +8,7 @@ const ui = JSON.parse(readFileSync('content/ui.json', 'utf-8')) as { app_name: s
 const config: CapacitorConfig = {
   // Tim to confirm before the first APK goes to testers: a changed id makes
   // Android treat it as a different app, so testers would lose their data.
-  appId: 'io.github.ensayolab.andami',
+  appId: 'io.github.ensayolab.andomi',
   appName: ui.app_name,
   webDir: 'dist-native',
   plugins: {
@@ -17,7 +17,7 @@ const config: CapacitorConfig = {
     // buttons clear of the status and gesture bars.
     SystemBars: { insetsHandling: 'native', initialViewportFitValueHint: 'cover', style: 'DEFAULT' },
     // Reminders (N3): status bar icon from android/app/src/main/res/drawable, tinted moss.
-    LocalNotifications: { smallIcon: 'ic_stat_andami', iconColor: '#2F5F4F' },
+    LocalNotifications: { smallIcon: 'ic_stat_andomi', iconColor: '#2F5F4F' },
   },
 };
 

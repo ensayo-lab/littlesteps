@@ -1,10 +1,10 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "status": "draft",
   "locale": "en",
   "description": "Shared app text that isn't part of one step of the journey: app name, buttons and screen titles.",
-  "app_name": "Andami",
-  "app_short_name": "Andami",
+  "app_name": "Andomi",
+  "app_short_name": "Andomi",
   "app_subtitle": "Little Steps for Families",
   "app_subtitle_note": "The subtitle is shown only inside the app (Welcome, later About) and in store listings. Never on the home screen, in notifications, calendar entries or file names (rule 8): 'Families' tells an outsider what the app is about.",
   "app_description": "Short weekly practice for parents and carers of children aged 4 to 16. Everything stays on your phone.",

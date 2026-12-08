@@ -128,7 +128,7 @@ Restyle the existing classes where they exist; add the new ones. Icons are small
 
 | Component | Class today | New look |
 | --- | --- | --- |
-| Top bar | `.topbar` | 56 px. Left: the app name ("Andami", A9 in the ethical deviation log) in Literata 600, 19 px, moss (home; on Welcome with the subtitle "Little Steps for Families" below it in Literata italic, 14 px, ink-soft) or a moss "Back" link with a left chevron. Right: Help. |
+| Top bar | `.topbar` | 56 px. Left: the app name ("Andomi", A9 in the ethical deviation log) in Literata 600, 19 px, moss (home; on Welcome with the subtitle "Little Steps for Families" below it in Literata italic, 14 px, ink-soft) or a moss "Back" link with a left chevron. Right: Help. |
 | Help | `.help-button` | Ink-coloured pill outline, 1.5 px, 44 px tall, 16 px bold text. It stays on every screen but no longer competes with the primary button. |
 | Primary button | `.primary` | Full width, 56 px, pill radius, moss fill, `--on-moss` bold text. One per screen. On form screens it sits at the bottom of the screen (flex spacer above). |
 | Secondary action | `.secondary` | A text button: moss bold text, no border, 44 px tall, centred under the primary ("Not now", "Skip"). |

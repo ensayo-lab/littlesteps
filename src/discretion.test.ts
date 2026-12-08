@@ -19,7 +19,7 @@ const REVEALING =
 // The app's name and subtitle never leave the app in text the app writes:
 // the phone already shows the name next to a notification, and the subtitle
 // ("... for Families") would tell an outsider what the app is about.
-const BRAND = new RegExp(`${ui.app_name}|${ui.app_subtitle}|little ?steps`, 'i');
+const BRAND = new RegExp(`${ui.app_name}|${ui.app_subtitle}|little ?steps|andami`, 'i');
 
 type Trial = {
   event_title: string;

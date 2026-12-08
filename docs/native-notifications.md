@@ -1,6 +1,6 @@
 # Native apps (Android and iOS) with on-phone reminders
 
-Decided by Tim on 2026-12-08. From now on the app (LittleSteps, renamed **Andami** by Ensayo Lab on 8 Dec 2026, subtitle "Little Steps for Families") is developed as native Android and iOS apps on the branch `native`. The web app on `main` (GitHub Pages) stays as it is: no changes to its design or behaviour.
+Decided by Tim on 2026-12-08. From now on the app (LittleSteps, renamed **Andomi** by Ensayo Lab on 8 Dec 2026 (briefly Andami), subtitle "Little Steps for Families") is developed as native Android and iOS apps on the branch `native`. The web app on `main` (GitHub Pages) stays as it is: no changes to its design or behaviour.
 
 ## Adjustments for this branch (8 Dec 2026)
 
@@ -32,7 +32,7 @@ The spec was written against the skills on `main`. `native` starts from `updates
 
 ## Part 1: The native shell
 
-- **App id:** `io.github.ensayolab.andami` (confirmed by Tim on 8 Dec 2026 with the rename to Andami; it can't change once testers have the app, because Android would treat it as a different app and they would lose their data). App name and subtitle from `content/ui.json`; the subtitle stays inside the app and the stores (A9).
+- **App id:** `io.github.ensayolab.andomi` (confirmed by Tim on 8 Dec 2026 with the rename to Andomi; it can't change once testers have the app, because Android would treat it as a different app and they would lose their data). App name and subtitle from `content/ui.json`; the subtitle stays inside the app and the stores (A9).
 - **Native build mode:** `vite build --mode native` with base `./`, no vite-plugin-pwa (no service worker in the app), and the same production CSP (`connect-src 'none'`). Scripts: `build:native`, `cap:sync` (build:native + `npx cap sync`), `android` (`npx cap open android`), `ios` (`npx cap open ios`). The web build (`npm run build`) must produce exactly what it does today.
 - **Network blocked at system level on Android:** remove the `INTERNET` permission from the Android manifest in release builds and check that the app still loads (assets are served locally). If it doesn't load, keep the permission, write down what failed, and log it (A12 below). The CSP stays in either case.
 - **Android back button:** `@capacitor/app` `backButton` calls the app's existing `back()`; on This week it leaves the app.
@@ -179,7 +179,7 @@ The first Android test (Tim, then friends) uses an APK file installed directly. 
   - Testers get a **signed release APK**: test menu hidden, INTERNET permission removed (Part 1), the same build a store would get later.
   - Add a script `apk:release` that builds the native web code, syncs, and runs Gradle `assembleRelease`.
 - **Signing key:**
-  - Create one upload keystore for Andami.
+  - Create one upload keystore for Andomi.
   - Never commit the keystore or its passwords: read them from a file listed in `.gitignore` (for example `android/keystore.properties`) or from environment variables.
   - Tim keeps a backup (password manager). Android only installs an update over an app signed with the same key. If the key is lost, testers must uninstall, and uninstalling deletes their data.
   - The same key can be used later for Google Play.

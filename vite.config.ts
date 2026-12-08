@@ -4,6 +4,9 @@ import { VitePWA } from 'vite-plugin-pwa';
 import ui from './content/ui.json' with { type: 'json' };
 
 // Must match the GitHub repository name (GitHub Pages serves the app at /<repo>/).
+// The app is called Andomi, but the repository keeps its earlier name
+// `littlesteps` until after the friend test: renaming it moves the web address
+// the friends' installed app uses. Change this together with the repo rename.
 const REPO_BASE = '/littlesteps/';
 
 // Rule 2 in CLAUDE.md: block all network access in the production build.

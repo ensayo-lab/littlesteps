@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Andami</string>
-    <string name="title_activity_main">Andami</string>
-    <string name="package_name">io.github.ensayolab.andami</string>
-    <string name="custom_url_scheme">io.github.ensayolab.andami</string>
+    <string name="app_name">Andomi</string>
+    <string name="title_activity_main">Andomi</string>
+    <string name="package_name">io.github.ensayolab.andomi</string>
+    <string name="custom_url_scheme">io.github.ensayolab.andomi</string>
 </resources>

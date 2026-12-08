@@ -16,13 +16,13 @@ if (keystorePropsFile.exists()) {
     keystorePropsFile.withInputStream { keystoreProps.load(it) }
 }
 def signingValue = { String key, String env -> keystoreProps.getProperty(key) ?: System.getenv(env) }
-def releaseStoreFile = signingValue('storeFile', 'ANDAMI_STORE_FILE')
+def releaseStoreFile = signingValue('storeFile', 'ANDOMI_STORE_FILE')
 
 android {
-    namespace = "io.github.ensayolab.andami"
+    namespace = "io.github.ensayolab.andomi"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.ensayolab.andami"
+        applicationId "io.github.ensayolab.andomi"
         minSdkVersion rootProject.ext.minSdkVersion
         // Raise versionCode by one for every tester build, and set versionName
         // to match (testers install updates over the old app; never uninstall).
@@ -39,9 +39,9 @@ android {
         release {
             if (releaseStoreFile) {
                 storeFile = rootProject.file(releaseStoreFile)
-                storePassword = signingValue('storePassword', 'ANDAMI_STORE_PASSWORD')
-                keyAlias = signingValue('keyAlias', 'ANDAMI_KEY_ALIAS')
-                keyPassword = signingValue('keyPassword', 'ANDAMI_KEY_PASSWORD')
+                storePassword = signingValue('storePassword', 'ANDOMI_STORE_PASSWORD')
+                keyAlias = signingValue('keyAlias', 'ANDOMI_KEY_ALIAS')
+                keyPassword = signingValue('keyPassword', 'ANDOMI_KEY_PASSWORD')
             }
         }
     }

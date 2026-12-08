@@ -1,4 +1,4 @@
-package io.github.ensayolab.andami;
+package io.github.ensayolab.andomi;
 
 import android.content.Intent;
 import android.provider.Settings;

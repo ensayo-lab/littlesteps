@@ -1,4 +1,4 @@
-package io.github.ensayolab.andami;
+package io.github.ensayolab.andomi;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -25,12 +25,12 @@ import java.util.Map;
 public final class ReminderWindow {
 
     static final long WINDOW_MS = 10 * 60 * 1000L;
-    static final String ACTION_WINDOW = "io.github.ensayolab.andami.REMINDER_WINDOW";
-    static final String ACTION_BACKUP = "io.github.ensayolab.andami.REMINDER_BACKUP";
+    static final String ACTION_WINDOW = "io.github.ensayolab.andomi.REMINDER_WINDOW";
+    static final String ACTION_BACKUP = "io.github.ensayolab.andomi.REMINDER_BACKUP";
     static final String EXTRA_ID = "id";
     static final String EXTRA_AT = "at";
     static final String EXTRA_TARGET = "target";
-    private static final String PREFS = "andami_reminder_window";
+    private static final String PREFS = "andomi_reminder_window";
     private static final long KEEP_MS = 40L * 24 * 60 * 60 * 1000;
 
     private ReminderWindow() {}
