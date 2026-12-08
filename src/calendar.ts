@@ -29,7 +29,8 @@ export interface CheckinContent {
   minutes_before_practice?: number;
 }
 
-function at(isoDate: string, hhmm: string): Date {
+/** A local date ("YYYY-MM-DD") at a local time ("HH:MM"). */
+export function at(isoDate: string, hhmm: string): Date {
   const d = fromIso(isoDate);
   const [h, m] = hhmm.split(':').map(Number);
   d.setHours(h, m, 0, 0);

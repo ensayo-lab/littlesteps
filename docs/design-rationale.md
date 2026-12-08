@@ -140,3 +140,15 @@ What changed in the rules:
 | Journey step | Feature | Barrier it addresses / ingredient it uses | Evidence (short) |
 | --- | --- | --- | --- |
 | This week | A tick on a day after the round was planned but before its first day (for example the day of the fast start) shows as a filled "extra" mark in front of the round's marks; tapping it unticks it. It doesn't count towards the round or the check-in | A parent who starts straight away ticked and saw nothing happen, so the effort seemed lost | Rule 6 (only what was done is shown, never what wasn't); self-monitoring of what was done |
+
+### 2026-12-08: on-phone reminders in the native app (decided by Tim, branch `native`)
+
+From `docs/native-notifications.md`. N2 builds the plan (`src/notifications.ts`); the phone starts showing them in N3.
+
+| Journey step | Feature | Barrier it addresses / ingredient it uses | Evidence (short) |
+| --- | --- | --- | --- |
+| Reminders (native) | On-phone notifications, timed by skill type: fixed (one at the chosen time), watch (quiet morning note, then one at the chosen time only if not ticked), situation (one quiet note 15 minutes before the time the parent named) | Calendar reminders fire at one moment even for skills that can happen any time, and keep firing after the day is done | Gollwitzer & Sheeran 2006 (a specific when-plan); Koerting et al. 2013 (timing is a practical barrier) |
+| Reminders (native) | At most one alert with sound a day, none once ticked, never repeated | Reminders have modest effects and can turn into nagging | Alkhaldi et al. 2016 (prompts: modest effect); rule 6 |
+| Reminders (native) | Situation skills (emotion coaching, calm consequences) get a quiet note before the time the parent said things usually come up | A skill that can't be scheduled still needs a cue, or a parent who picks it in round 1 gets no nudge at all | If-then cue at the likely moment (Gollwitzer & Sheeran 2006); Tim, 8 Dec 2026 |
+| Reminders screen | Explain exactly what's coming, then ask for permission once | A refusal is close to final on iOS; surprise notifications feel pushy | User control (Aldridge et al. 2024) |
+| Settings | Switch to calendar entries any time; "Reminders not arriving?" | Some phones block or delay notifications | Practical barriers (Koerting et al. 2013) |

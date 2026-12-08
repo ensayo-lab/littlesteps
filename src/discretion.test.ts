@@ -7,6 +7,8 @@ import reminders from '../content/reminders.json';
 import { googleCalendarUrl, planEvents } from './calendar';
 import { eventsFor } from './planText';
 import { fromIso, makePlan } from './trial';
+import { plannedNotifications, testNotification } from './notifications';
+import { DEFAULT_STATE } from './state';
 
 // Words that would tell an outsider this is about a child, family life,
 // behaviour, parenting, emotions or health.
@@ -35,6 +37,15 @@ for (const key of ['trial_checkin', 'weekly_checkin'] as const) {
   texts.push({ where: key, title: ev[key].title, notes: ev[key].notes });
 }
 texts.push({ where: 'notes suffix', title: '', notes: ev.trial_practice.notes_suffix });
+// Native app notifications: shown on the lock screen and in the notification shade.
+const nt = reminders.notifications;
+texts.push({ where: 'notification last call', title: nt.last_call.title, notes: nt.last_call.body });
+texts.push({ where: 'notification test', title: nt.test.title, notes: nt.test.body });
+for (const [key, c] of Object.entries(nt.channels)) {
+  // Channel names show in the phone's settings, not as "Coach:" titles.
+  texts.push({ where: `notification channel ${key}`, title: '', notes: `${c.name} ${c.description}` });
+}
+texts.push({ where: 'notification action', title: '', notes: nt.actions.done });
 
 describe('rule 8: discreet calendar text', () => {
   for (const t of texts) {
@@ -93,6 +104,26 @@ describe('rule 8: tailoring answers never reach calendar text', () => {
       const events = eventsFor({ ...state, moduleId, ageBand } as never, plan);
       const out = JSON.stringify(events) + events.map((e) => googleCalendarUrl(e, 'Europe/Madrid')).join(' ');
       expect(out).not.toMatch(/ZZ\w+ZZ/);
+    });
+  }
+
+  for (const { moduleId, ageBand, variant, rhythm } of cases) {
+    it(`${moduleId} ${ageBand} ${variant ?? 'normal'} ${rhythm ?? 'rounds'}: no answer appears in notifications`, () => {
+      const plan = {
+        ...makePlan([fromIso('2026-11-26'), fromIso('2026-11-27')], '17:00', S.when, 'any'),
+        variant,
+        rhythm,
+      };
+      const s = { ...DEFAULT_STATE, ...state, moduleId, ageBand, trial: plan, reminders: 'notifications' as const };
+      const list = plannedNotifications(s as never, new Date(2026, 10, 25, 12));
+      expect(list.length).toBeGreaterThan(0);
+      const out = JSON.stringify([...list, testNotification(new Date(2026, 10, 25, 12))]);
+      expect(out).not.toMatch(/ZZ\w+ZZ/);
+      for (const x of list) {
+        expect(x.title, x.kind).not.toMatch(REVEALING);
+        expect(x.body, x.kind).not.toMatch(REVEALING);
+        expect(x.title.startsWith('Coach: ') && x.title.length <= 32, x.title).toBe(true);
+      }
     });
   }
 

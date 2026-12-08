@@ -8,6 +8,7 @@
     {
       "id": "m1_special_time",
       "rhythm": "short",
+      "timing": "fixed",
       "ages": [
         "4-9",
         "10-16"
@@ -92,6 +93,7 @@
     {
       "id": "m2_praise",
       "rhythm": "short",
+      "timing": "watch",
       "ages": [
         "4-9",
         "10-16"
@@ -230,6 +232,7 @@
     {
       "id": "m4_rewards_consistency",
       "rhythm": "weekly",
+      "timing": "watch",
       "ages": [
         "4-9",
         "10-16"
@@ -311,6 +314,7 @@
     {
       "id": "m5_calm_consequences",
       "rhythm": "weekly",
+      "timing": "situation",
       "ages": [
         "4-9",
         "10-16"
@@ -391,6 +395,7 @@
     {
       "id": "m6_staying_calm",
       "rhythm": "short",
+      "timing": "fixed",
       "ages": [
         "4-9",
         "10-16"
@@ -473,6 +478,7 @@
     {
       "id": "m7_emotion_coaching",
       "rhythm": "short",
+      "timing": "situation",
       "ages": [
         "4-9",
         "10-16"
@@ -553,6 +559,7 @@
     {
       "id": "m8_bedtime_routine",
       "rhythm": "weekly",
+      "timing": "fixed",
       "ages": [
         "4-9"
       ],
@@ -601,6 +608,7 @@
     {
       "id": "m9_family_checkin",
       "rhythm": "weekly",
+      "timing": "fixed",
       "ages": [
         "10-16"
       ],
@@ -650,6 +658,7 @@
     {
       "id": "m10_self_compassion",
       "rhythm": "short",
+      "timing": "fixed",
       "ages": [
         "4-9",
         "10-16"
@@ -743,5 +752,6 @@
     "No medical words (see CLAUDE.md rule 3)."
   ],
   "calendar_text_rule": "Rule 8 in CLAUDE.md: event titles and notes must look ordinary to anyone else who sees them (lock screen, shared calendar, calendar provider) and still be clear to the parent. No words about children, family, behaviour, parenting, emotions or health. Checked by src/discretion.test.ts.",
-  "rhythm_note": "rhythm: 'short' skills fit 3-day rounds (under 10 minutes, daily, no set-up or other adult, harmless to try briefly); 'weekly' skills need set-up or other adults, take a week or two to settle or get worse before better; 'support' skills are not suggested by the journey (src/journey.ts). ages: the age bands the skill is written for. for_parent: practised by the parent alone. trial.sessions 'once_a_week': one session a week instead of every day."
+  "rhythm_note": "rhythm: 'short' skills fit 3-day rounds (under 10 minutes, daily, no set-up or other adult, harmless to try briefly); 'weekly' skills need set-up or other adults, take a week or two to settle or get worse before better; 'support' skills are not suggested by the journey (src/journey.ts). ages: the age bands the skill is written for. for_parent: practised by the parent alone. trial.sessions 'once_a_week': one session a week instead of every day.",
+  "timing_note": "Reminder type per skill for the native app's on-phone notifications (docs/native-notifications.md, Part 3; Tim, 8 Dec 2026). fixed: done at a planned time, one reminder at that time. watch: can happen any time; a quiet morning note, then one reminder at the chosen time only if the day isn't ticked yet. situation: only when something comes up; one quiet note (no sound) shortly before the time the parent named. Skills without practice content (m3) get a type when they get it."
 }

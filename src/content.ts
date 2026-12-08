@@ -13,6 +13,9 @@ export { ui, experience, intake, routing, modules, checkin, reminders, safety, t
 
 export type Band = '4-9' | '10-16';
 
+/** fixed: at a planned time; watch: any time of day; situation: only when something comes up. */
+export type Timing = 'fixed' | 'watch' | 'situation';
+
 /** One age band's text for a skill. */
 export interface BandText {
   why: string;
@@ -51,6 +54,8 @@ export interface Skill {
   ages: Band[];
   /** Practised by the parent alone. */
   for_parent?: boolean;
+  /** Reminder type in the native app (src/notifications.ts). Missing for skills without practice content. */
+  timing?: Timing;
   title: string;
   summary: string;
   teaser: string;

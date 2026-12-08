@@ -1,4 +1,5 @@
 import { del, get, set } from 'idb-keyval';
+import { reminders } from './content';
 import type { PracticePlan } from './trial';
 import type { Easier, Result } from './rounds';
 import type { Rhythm } from './journey';
@@ -29,6 +30,19 @@ export interface RoundCheckin {
   rhythm?: 'weekly';
 }
 
+export type ReminderMode = 'google' | 'file' | 'none' | 'offer' | 'notifications' | 'calendar';
+
+export interface ReminderPrefs {
+  morningNote: boolean;
+  /** "HH:MM" */
+  morningTime: string;
+}
+
+export const DEFAULT_REMINDER_PREFS: ReminderPrefs = {
+  morningNote: reminders.notifications.morning_note_default.on,
+  morningTime: reminders.notifications.morning_note_default.time,
+};
+
 /** Everything the app stores. Lives only in this phone's IndexedDB (rule 1). */
 export interface AppState {
   version: 2;
@@ -55,9 +69,15 @@ export interface AppState {
   roundCheckins?: RoundCheckin[];
   /** Dates ("YYYY-MM-DD") the parent ticked "I practised today". */
   ticks: string[];
-  /** How the last reminders were created, if at all. */
-  /** 'offer': a new round is planned and the calendar screen asks whether to add reminders. */
-  reminders?: 'google' | 'file' | 'none' | 'offer';
+  /**
+   * How reminders work. Web app: how the last calendar entries were made ('google', 'file'),
+   * or 'offer' when a new round is planned and the calendar screen asks first.
+   * Native app (docs/native-notifications.md, Part 2): 'notifications' (scheduled on the
+   * phone), 'calendar' (entries through the phone's calendar app) or 'none'.
+   */
+  reminders?: ReminderMode;
+  /** Native app: the quiet morning note for 'watch' skills. Defaults in DEFAULT_REMINDER_PREFS. */
+  reminderPrefs?: ReminderPrefs;
   /** Local date the first plan was made. */
   startDate?: string;
   /** True once the fast start is done. From then on the app opens on This week. */

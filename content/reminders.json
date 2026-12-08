@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "draft",
   "locale": "en",
   "description": "Optional reminders without the app sending anything itself: a calendar file (.ics) built on the phone, or on Android a Google Calendar link the parent taps. The calendar app sends the reminders.",
@@ -37,5 +37,35 @@
     "update": "If the plan changes, old calendar entries stay. The parent can delete them in their calendar."
   },
   "tech_notes": "Generate the .ics as a Blob and download it with an <a download> link: no network request, so it works with connect-src 'none'. Use the phone's local time zone (TZID). Test on both iPhone (Safari and installed app) and Android before the friend launch.",
-  "android_method": "Android: one Google Calendar link per entry (calendar.google.com, action=TEMPLATE with title, times, notes and repeat). Tapped by the parent, opens the Google Calendar app or website. Fallback: the .ics file. Intent links did not work (Chrome only opens apps that accept web links)."
+  "android_method": "Android: one Google Calendar link per entry (calendar.google.com, action=TEMPLATE with title, times, notes and repeat). Tapped by the parent, opens the Google Calendar app or website. Fallback: the .ics file. Intent links did not work (Chrome only opens apps that accept web links).",
+  "notifications": {
+    "description": "Native app only (docs/native-notifications.md): reminders the phone itself schedules. Nothing leaves the phone and no push service is involved. Practice notes use the skill's calendar title and notes (modules.json > trial); the check-in uses events.trial_checkin or events.weekly_checkin. Rule 8 applies to every text here, including channel names and action labels (src/discretion.test.ts).",
+    "channels": {
+      "reminders": {
+        "name": "Reminders",
+        "description": "At the times you chose. At most one with sound a day."
+      },
+      "quiet": {
+        "name": "Quiet notes",
+        "description": "No sound and no pop-up."
+      }
+    },
+    "actions": {
+      "done": "Done"
+    },
+    "last_call": {
+      "title": "Coach: still time today",
+      "body": "One small moment is enough. Tap Done once it's happened."
+    },
+    "test": {
+      "title": "Coach: test reminder",
+      "body": "Reminders are working."
+    },
+    "morning_note_default": {
+      "on": true,
+      "time": "08:00"
+    },
+    "morning_note_min_hours_before": 3,
+    "situation_minutes_before": 15
+  }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { experience, fill, modules, skills, ui } from './content';
+import { experience, fill, modules, reminders, skills, ui } from './content';
 import { SHORT_ORDER, WEEKLY_ORDER, suggestSkills } from './journey';
 import { SCREENS } from './navigation';
 
@@ -64,6 +64,42 @@ describe('content', () => {
       expect(s.options).toEqual(qs.options);
       expect(s.recommended).toBe(qs.recommended);
     }
+  });
+
+  // Native app reminders (docs/native-notifications.md, Part 3; Tim, 8 Dec 2026).
+  it('gives every skill with practice content a reminder type', () => {
+    const expected: Record<string, string> = {
+      m1_special_time: 'fixed',
+      m2_praise: 'watch',
+      m4_rewards_consistency: 'watch',
+      m5_calm_consequences: 'situation',
+      m6_staying_calm: 'fixed',
+      m7_emotion_coaching: 'situation',
+      m8_bedtime_routine: 'fixed',
+      m9_family_checkin: 'fixed',
+      m10_self_compassion: 'fixed',
+    };
+    for (const m of skills.filter((x) => x.trial)) {
+      expect(['fixed', 'watch', 'situation'], m.id).toContain(m.timing);
+      expect(m.timing, m.id).toBe(expected[m.id]);
+    }
+  });
+
+  it('has every notification text, with short titles and channel names', () => {
+    const n = reminders.notifications;
+    for (const t of [n.last_call, n.test]) {
+      expect(t.title.length).toBeGreaterThan(0);
+      expect(t.title.length).toBeLessThanOrEqual(32);
+      expect(t.body.length).toBeGreaterThan(0);
+      expect(t.body.length).toBeLessThanOrEqual(100);
+    }
+    for (const c of Object.values(n.channels)) {
+      expect(c.name.length).toBeGreaterThan(0);
+      expect(c.name.length).toBeLessThanOrEqual(20);
+      expect(c.description.length).toBeGreaterThan(0);
+    }
+    expect(n.actions.done.length).toBeGreaterThan(0);
+    expect(n.morning_note_default.time).toMatch(/^\d\d:\d\d$/);
   });
 
   // Evidence check (7 Dec 2026): claims the literature review didn't support stay out.
