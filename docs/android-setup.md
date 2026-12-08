@@ -35,7 +35,7 @@ Every release APK must be signed with the same key, or testers can't install upd
 ## A release APK (what testers get)
 
 1. In `android/app/build.gradle`, raise `versionCode` by one and set `versionName` (for example `0.2.0-test.2`).
-2. Build it. Android Studio must be installed; if the command says it can't find Java, set `JAVA_HOME` to `C:\Program Files\Android\Android Studio\jbr` first.
+2. Build it (the script uses the Java that comes with Android Studio):
 
 ```powershell
 npm run apk:release
