@@ -54,8 +54,8 @@
       "done": "Done"
     },
     "last_call": {
-      "title": "Coach: still time today",
-      "body": "One small moment is enough. Tap Done once it's happened."
+      "title": "Coach: whenever it fits today",
+      "body": "If a small moment fits in today, that's plenty. Tap Done if it happens."
     },
     "test": {
       "title": "Coach: test reminder",
