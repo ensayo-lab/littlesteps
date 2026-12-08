@@ -5,7 +5,7 @@ For the native app on the `native` branch (`docs/native-notifications.md`). Wind
 ## Once
 
 1. Install **Android Studio** (developer.android.com/studio). It brings the Java runtime and the Android SDK. In its first-run wizard keep the standard setup.
-2. **Java 21 for building** (the notifications plugin needs it; Android Studio itself brings Java 25): in Android Studio, File → Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JDK → Download JDK… → version 21, any vendor. Gradle then finds it by itself.
+2. **Java 21 for building** is downloaded automatically: the notifications plugin needs it (Android Studio itself brings Java 25), and `android/settings.gradle` has Gradle's standard toolchain resolver (foojay), so the first build fetches Eclipse Temurin 21 into Gradle's own folder. Nothing to do.
 3. On the Pixel: Settings → About phone → tap **Build number** seven times. Then Settings → System → Developer options → turn on **USB debugging**. Connect the phone by USB and allow this computer.
 4. Confirm the app id `io.github.ensayolab.littlesteps` (in `capacitor.config.ts` and `android/app/build.gradle`). Once testers have the app, the id can't change without them losing their data.
 
