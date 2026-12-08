@@ -7,6 +7,7 @@ import {
   checkinDateFor,
   dayList,
   daysDone,
+  extraDays,
   fromIso,
   iso,
   makePlan,
@@ -101,6 +102,33 @@ describe('daysDone', () => {
   it('counts only ticks on planned days', () => {
     const plan = makePlan([D('2026-11-17'), D('2026-11-18'), D('2026-11-19')], '17:00', 'x', 'any');
     expect(daysDone(plan, ['2026-11-16', '2026-11-17', '2026-11-19'])).toBe(2);
+  });
+});
+
+describe('extra days: ticked before the round starts', () => {
+  const days = [D('2026-11-17'), D('2026-11-18'), D('2026-11-19')];
+  const plan = { ...makePlan(days, '17:00', 'x', 'any'), plannedOn: '2026-11-16' };
+
+  it('shows a tick on the planning day, the day before the first session', () => {
+    expect(extraDays(plan, ['2026-11-16'])).toEqual(['2026-11-16']);
+  });
+  it('ignores ticks inside the round and before the round was planned', () => {
+    expect(extraDays(plan, ['2026-11-15', '2026-11-17', '2026-11-19'])).toEqual([]);
+  });
+  it("doesn't count extra days towards the round", () => {
+    expect(daysDone(plan, ['2026-11-16', '2026-11-17'])).toBe(1);
+  });
+  it('keeps the days since planning, in order, when the first day is further off', () => {
+    const later = { ...plan, plannedOn: '2026-11-14' };
+    expect(extraDays(later, ['2026-11-16', '2026-11-14', '2026-11-13'])).toEqual(['2026-11-14', '2026-11-16']);
+  });
+  it('plans saved without plannedOn show only the day before the first session', () => {
+    const old = makePlan(days, '17:00', 'x', 'any');
+    expect(extraDays(old, ['2026-11-15', '2026-11-16'])).toEqual(['2026-11-16']);
+  });
+  it('a mid-round change starts the round at its earlier days', () => {
+    const changed = { ...plan, earlier: ['2026-11-17'], days: ['2026-11-19', '2026-11-20'] };
+    expect(extraDays(changed, ['2026-11-16', '2026-11-18'])).toEqual(['2026-11-16']);
   });
 });
 

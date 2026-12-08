@@ -135,3 +135,8 @@ What changed in the rules:
 - Clear instructions and routines (m3) is no longer suggested: the review found no link between direct commands and programme effects. It stays in the content as a support skill.
 - Still open from the review: an if-then cue line in the calendar notes, one opt-in refresher round 6–8 weeks after finishing, a mood signpost from the weekly check-in, and the thin teen evidence on the agenda for the professional interviews. The teen texts rest mainly on associations, not trials.
 
+### 2026-12-08: extra days before a round starts (decided by Tim)
+
+| Journey step | Feature | Barrier it addresses / ingredient it uses | Evidence (short) |
+| --- | --- | --- | --- |
+| This week | A tick on a day after the round was planned but before its first day (for example the day of the fast start) shows as a filled "extra" mark in front of the round's marks; tapping it unticks it. It doesn't count towards the round or the check-in | A parent who starts straight away ticked and saw nothing happen, so the effort seemed lost | Rule 6 (only what was done is shown, never what wasn't); self-monitoring of what was done |

@@ -103,6 +103,7 @@
     "day_when": "{day} {when}",
     "mark_done": "{day}, done",
     "mark_today": "{day}, today",
+    "mark_extra": "{day}, extra",
     "show_steps": "Show the full steps",
     "hide_steps": "Show the short version",
     "checkin_line": "Check-in on {day}, about 2 minutes",

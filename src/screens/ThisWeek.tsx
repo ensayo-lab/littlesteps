@@ -4,7 +4,7 @@ import { BecauseNote } from '../components';
 import { CalendarIcon, Check } from '../icons';
 import type { ScreenProps } from '../App';
 import { currentPlan } from '../state';
-import { fromIso, iso, roundDays } from '../trial';
+import { extraDays, fromIso, iso, roundDays } from '../trial';
 import { moduleFor, splitExample, trialContent } from '../planText';
 import { easierLabel } from './TrialCheckin';
 
@@ -15,20 +15,36 @@ const weekdayShort = (d: string) => ui.weekdays_short[fromIso(d).getDay()];
  * Round marks: one bar per session. Done = highlighter, today = ringed, every
  * other day (past or future) looks the same, so nothing marks a day as missed.
  * Past days and today can be tapped to tick a day that was forgotten.
+ * Extra days (ticked before the round's first day) come first, always filled;
+ * tapping one unticks it and it disappears.
  */
 function RoundMarks({
   days,
+  extras,
   today,
   ticks,
   onToggle,
 }: {
   days: string[];
+  extras: string[];
   today: string;
   ticks: string[];
   onToggle: (day: string) => void;
 }) {
   return (
-    <div class={days.length > 5 ? 'marks long' : 'marks'}>
+    <div class={days.length + extras.length > 5 ? 'marks long' : 'marks'}>
+      {extras.map((d) => (
+        <button
+          key={d}
+          type="button"
+          class={`mark done extra${d === today ? ' today' : ''}`}
+          aria-pressed={true}
+          onClick={() => onToggle(d)}
+        >
+          <span class="mark-bar" aria-hidden="true" />
+          <span class="mark-label">{fill(t.mark_extra, { day: weekdayShort(d) })}</span>
+        </button>
+      ))}
       {days.map((d) => {
         const done = ticks.includes(d);
         const isToday = d === today;
@@ -183,7 +199,13 @@ export function ThisWeek({ state, update, go }: ScreenProps) {
         )}
 
         {plan && !between && (
-          <RoundMarks days={days} today={today} ticks={state.ticks} onToggle={toggleDay} />
+          <RoundMarks
+            days={days}
+            extras={extraDays(plan, state.ticks)}
+            today={today}
+            ticks={state.ticks}
+            onToggle={toggleDay}
+          />
         )}
         {hasPast && <p class="note">{t.tick_past_label}</p>}
 

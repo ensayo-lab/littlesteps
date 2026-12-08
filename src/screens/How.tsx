@@ -113,6 +113,7 @@ export function How({ state, update, go }: ScreenProps) {
       trial: {
         ...plan,
         round,
+        plannedOn: midRound ? current!.plannedOn : iso(today),
         ...(midRound
           ? {
               variant: current!.variant,

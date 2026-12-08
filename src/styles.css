@@ -448,6 +448,11 @@ button.mark { cursor: pointer; }
 .mark.today .mark-bar { background: var(--surface); box-shadow: inset 0 0 0 2px var(--moss); }
 .mark.today .mark-label { color: var(--ink); font-weight: 700; }
 .mark.done .mark-label { color: var(--ink-soft); }
+/* An extra day before the round starts: filled like a done day, a little apart from the round.
+   It appears already ticked, so the highlighter stroke plays as it appears. */
+.mark.extra { margin-right: 6px; }
+.mark.extra .mark-bar::after { animation: highlighter-in 450ms ease-out; }
+@keyframes highlighter-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* Tick: primary until ticked (or when another action leads), then sage with a moss check. */
 .tick {

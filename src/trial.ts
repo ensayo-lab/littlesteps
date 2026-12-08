@@ -30,6 +30,8 @@ export interface PracticePlan {
   rhythm?: 'weekly';
   /** Week number within the weekly rhythm (1 = the first weekly round). */
   week?: number;
+  /** Local date the round was planned. Ticks from then until its first day show as extra days. */
+  plannedOn?: string;
 }
 
 /** All days of the round: earlier days kept from a mid-round change, then the planned ones. */
@@ -215,6 +217,20 @@ export function dayList(
 }
 
 /** Ticked dates that fall within the round's days (including earlier days kept from a mid-round change). */
+/**
+ * Extra days: ticks after the round was planned but before its first day (for
+ * example "I practised today" on the day of the fast start, when the round
+ * starts tomorrow). This week shows them as filled marks in front of the round;
+ * they don't count towards the round or its check-in, so nothing can look missed.
+ * Plans saved without `plannedOn` count only the day before the first day.
+ */
+export function extraDays(plan: Pick<PracticePlan, 'days' | 'earlier' | 'plannedOn'>, ticks: string[]): string[] {
+  const first = roundDays(plan)[0];
+  if (!first) return [];
+  const from = plan.plannedOn ?? iso(addDays(fromIso(first), -1));
+  return ticks.filter((d) => d >= from && d < first).sort();
+}
+
 export function daysDone(plan: Pick<PracticePlan, 'days' | 'earlier'>, ticks: string[]): number {
   const set = new Set(roundDays(plan));
   return ticks.filter((t) => set.has(t)).length;

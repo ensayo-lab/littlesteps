@@ -112,6 +112,7 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
       next = {
         ...makePlan(days, plan.time, plan.whenLabel, rule, checkin),
         round: round + 1,
+        plannedOn: iso(new Date()),
         rhythm: 'weekly',
         week: nextWeekNumber({ ...state, ...patch }),
       };
@@ -119,6 +120,7 @@ export function TrialCheckin({ state, update, go }: ScreenProps) {
       next = {
         ...makePlan(nextRoundDays(new Date(), rule, plan.time), plan.time, plan.whenLabel, rule),
         round: round + 1,
+        plannedOn: iso(new Date()),
       };
     }
     if (choice === 'keep_going_shorter') next.variant = 'shorter';
