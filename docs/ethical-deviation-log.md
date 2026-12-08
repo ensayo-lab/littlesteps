@@ -35,6 +35,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 | B5 | Evidence given from memory | Honesty about evidence | Open, check before citing |
 | B6 | Build tools with known advisories | 7 | Open, re-check before launch |
 | B7 | Testing with Tim's own phone and calendar | 1 (in spirit) | Accepted |
+| B9 | New dependencies for the native apps (Capacitor) | 7 | Accepted (Tim, 8 Dec 2026) |
 
 ---
 
@@ -72,6 +73,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Risk minimised by:** Development builds never reach users. GitHub Pages only serves the published build, and its `index.html` is checked for `connect-src 'none'` after each build.
 - **Decided by:** Original kit (rule 2 names this itself).
 - **Review:** None needed.
+- **Native app (branch `native`, 8 Dec 2026):** the Android *debug* build (Tim's own phone, installed from Android Studio) keeps the system INTERNET permission, which live reload and debugging need. The CSP with `connect-src 'none'` is in every native build, debug included. Release builds for testers remove the INTERNET permission (`android/app/src/release/AndroidManifest.xml`); if a release build ever can't load without it, that becomes A12.
 
 ### A4. Temporary test menu, including "Start over"
 
@@ -183,6 +185,7 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Risk minimised by:** These packages only run while building, on Tim's computer and GitHub's build servers. They are never shipped to phones; the app itself contains only Preact and idb-keyval.
 - **Decided by:** Original kit (dependency list); checked by Claude, 22 Nov 2026.
 - **Review:** Run `npm audit` again before the friend launch and update when fixes are released.
+- **Update (8 Dec 2026, branch `native`):** `@capacitor/cli` (a build-time tool) brings `tar` (high-severity advisories about extracting archives) and another `cross-spawn`, `glob` and `minimatch`. Like the others, they only run on Tim's computer while building and syncing the Android project; none of it is inside the app. No fix without a breaking change yet (`npm audit fix --force` not used). Re-check before each tester APK.
 
 ### B7. Testing with Tim's own phone and calendar
 
@@ -192,3 +195,12 @@ Added during the build: rule 8 (discreet outside the app) and rule 9 (this log).
 - **Risk minimised by:** It's Tim's own data and choice. Entries follow rule 8 and can be deleted from the calendar.
 - **Decided by:** Tim, 22 Nov 2026.
 - **Review:** None needed.
+
+### B9. New dependencies for the native apps (Capacitor)
+
+- **What:** The native Android and iOS apps (branch `native`, `docs/native-notifications.md`) add `@capacitor/core`, `@capacitor/app` and `@capacitor/android` (Capacitor 9), with `@capacitor/cli` as a build tool. Approved for later sessions, not installed yet: `@capacitor/local-notifications` (N3) and `@capacitor/ios` (N5).
+- **Guideline bent:** 7 (only Vite, TypeScript, Preact, vite-plugin-pwa, idb-keyval and Vitest).
+- **Why:** A web app can only remind through calendar entries. A native shell lets the phone itself schedule reminders, with nothing leaving the phone.
+- **Risk minimised by:** Capacitor is open source and maintained by Ionic. It serves the app from inside the APK and sends nothing anywhere; no push service, Firebase or Google services (the template's google-services hook is removed). The web build doesn't contain any of it: native code sits behind a build-time flag, and `npm run build` produces byte-identical files (checked on 8 Dec 2026). Cloud backup of the app's data is switched off (`allowBackup="false"` and `data_extraction_rules.xml`), so the parent's data isn't copied to Google Drive (rule 1); a direct transfer to the parent's own new phone is left as Android does it. Anything else needs Tim's OK first; the calendar fallback will be a small plugin in this repository, not third-party code.
+- **Decided by:** Tim, 8 Dec 2026 (`docs/native-notifications.md`, ground rule 4).
+- **Review:** Before each tester APK: `npm audit`, and check Capacitor's release notes for anything that would add network access.

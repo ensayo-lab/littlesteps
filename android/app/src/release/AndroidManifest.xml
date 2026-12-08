@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Release builds (testers): no network at system level (rule 2, docs/native-notifications.md
+     Part 1). The app is served from inside the APK, so it doesn't need the INTERNET permission.
+     If a release build ever can't load without it, keep it and log A12. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+</manifest>

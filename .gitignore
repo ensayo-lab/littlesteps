@@ -5,3 +5,8 @@ dev-dist/
 *.log
 .DS_Store
 .claude/settings.local.json
+dist-native/
+# Android signing (docs/native-notifications.md, Part 7): never commit the key or its passwords.
+*.jks
+*.keystore
+android/keystore.properties

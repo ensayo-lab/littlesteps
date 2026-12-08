@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rule 1: the parent's data stays on the phone, so no Google cloud backup.
+     allowBackup="false" covers Android 11 and older; these rules cover Android 12+.
+     A direct phone-to-phone transfer (cable or nearby, when setting up a new phone)
+     is left as Android does it: the data then moves only to the parent's own new phone. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+</data-extraction-rules>

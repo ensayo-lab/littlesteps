@@ -28,8 +28,20 @@ function productionCsp(): Plugin {
   };
 }
 
-export default defineConfig(({ command, isPreview }) => ({
-  base: command === 'build' || isPreview ? REPO_BASE : '/',
+// Native app build (Capacitor, docs/native-notifications.md): `--mode native`
+// (debug, with the test menu) or `--mode native-release` (for testers).
+// Relative base, its own output folder and no service worker; same CSP.
+const isNativeMode = (mode: string) => mode.startsWith('native');
+
+export default defineConfig(({ command, isPreview, mode }) => ({
+  base: isNativeMode(mode) ? './' : command === 'build' || isPreview ? REPO_BASE : '/',
+  build: isNativeMode(mode) ? { outDir: 'dist-native' } : {},
+  // Compile-time flags (src/globals.d.ts). In the web build both are false,
+  // so all native code is left out of the bundle.
+  define: {
+    __NATIVE__: JSON.stringify(isNativeMode(mode)),
+    __TEST_MENU__: JSON.stringify(mode === 'native'),
+  },
   // Preact JSX without extra plugins (keeps dependencies minimal).
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   resolve: {
@@ -40,7 +52,7 @@ export default defineConfig(({ command, isPreview }) => ({
   },
   plugins: [
     productionCsp(),
-    VitePWA({
+    !isNativeMode(mode) && VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'script',
       includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon.svg'],

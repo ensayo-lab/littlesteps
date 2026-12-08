@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { ui } from './content';
 import { SCREENS, type Screen } from './navigation';
 import { deleteEverything, loadState, saveState, type AppState } from './state';
@@ -32,14 +32,19 @@ export function App() {
     loadState().then((s) => {
       // The test menu is for building only (A4): hidden unless the app was
       // opened once with ?test. ?test=off hides it again.
-      const flag = new URLSearchParams(window.location.search).get('test');
-      const testMode = flag === null ? !!s.testMode : flag !== 'off';
+      // The native app has no address bar: there the test menu comes with the
+      // debug build only (__TEST_MENU__) and is never in a release build.
+      const flag = __NATIVE__ ? null : new URLSearchParams(window.location.search).get('test');
+      const testMode = __NATIVE__ ? __TEST_MENU__ : flag === null ? !!s.testMode : flag !== 'off';
       if (testMode !== !!s.testMode) saveState({ ...s, testMode });
       setState({ ...s, testMode });
       setStack([s.onboarded ? 'this_week' : 'welcome']);
       setShowTestMenu(s.onboarded && testMode);
     });
   }, []);
+
+  // Android back button (native app only; __NATIVE__ is fixed at build time).
+  const nativeBack = __NATIVE__ ? useNativeBack() : undefined;
 
   if (!state || stack.length === 0) return null;
 
@@ -62,6 +67,13 @@ export function App() {
     if (stack.length > 1) setStack(stack.slice(0, -1));
     window.scrollTo(0, 0);
   };
+  if (nativeBack) {
+    nativeBack.current = () => {
+      if (stack.length <= 1) return false;
+      back();
+      return true;
+    };
+  }
   const props: ScreenProps = { state, update, go };
 
   return (
@@ -97,6 +109,15 @@ export function App() {
       {showTestMenu && <TestMenu current={screen} go={go} />}
     </div>
   );
+}
+
+/** Native app: the Android back button does what the Back link does. */
+function useNativeBack() {
+  const ref = useRef<() => boolean>(() => false);
+  useEffect(() => {
+    void import('./native').then((n) => n.onBackButton(() => ref.current()));
+  }, []);
+  return ref;
 }
 
 const BUILT = new Set<Screen>(['welcome', 'age', 'pick_strategy', 'how', 'calendar', 'this_week', 'trial_checkin', 'help']);
