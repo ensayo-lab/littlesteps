@@ -12,7 +12,11 @@ import { iso } from './trial';
 /** Small plugin in this repository: android/app/src/main/java/…/CalendarBridgePlugin.java. */
 interface CalendarBridgePlugin {
   openNotificationSettings(): Promise<void>;
+  /** Android: narrow each reminder's delivery window to 10 minutes (ReminderWindow.java). */
+  tightenWindows(options: { items: { id: number; at: number }[] }): Promise<void>;
+  cancelWindows(options: { ids: number[] }): Promise<void>;
 }
+const isAndroid = () => Capacitor.getPlatform() === 'android';
 const CalendarBridge = registerPlugin<CalendarBridgePlugin>('CalendarBridge');
 
 /**
@@ -90,7 +94,7 @@ export async function initNotifications(handlers: NotificationHandlers): Promise
   const ch = n.channels;
   // Channels exist on Android only. Their settings are fixed once created; the
   // parent can change them in the phone's settings.
-  if (Capacitor.getPlatform() === 'android') await createChannels(ch);
+  if (isAndroid()) await createChannels(ch);
   await LocalNotifications.registerActionTypes({
     types: [{ id: ACTION_TYPE, actions: [{ id: 'done', title: n.actions.done, foreground: true }] }],
   });
@@ -143,12 +147,21 @@ async function doSync(state: AppState): Promise<void> {
   const stale = pending.filter((p) => isOurs(p.id) && byId.get(p.id) && signatureOf(p) !== signature(byId.get(p.id)!));
   const unplanned = pending.filter((p) => isOurs(p.id) && !byId.has(p.id));
   const cancel = [...stale, ...unplanned];
-  if (cancel.length) await LocalNotifications.cancel({ notifications: cancel.map((p) => ({ id: p.id })) });
+  if (cancel.length) {
+    await LocalNotifications.cancel({ notifications: cancel.map((p) => ({ id: p.id })) });
+    if (isAndroid()) await CalendarBridge.cancelWindows({ ids: cancel.map((p) => p.id) });
+  }
 
   const keep = new Set(pending.filter((p) => !cancel.includes(p)).map((p) => p.id));
   const missing = planned.filter((x) => !keep.has(x.id));
   if (missing.length && (await notificationPermission()) === 'granted') {
     await LocalNotifications.schedule({ notifications: missing.map((x) => toSchema(x)) });
+  }
+  // Android delivers these inexact reminders up to an hour late; ask for a 10-minute
+  // window instead (no special permission needed). Applied on every sync, so it also
+  // covers reminders the plugin restored after the phone restarted.
+  if (isAndroid() && planned.length) {
+    await CalendarBridge.tightenWindows({ items: planned.map((x) => ({ id: x.id, at: x.at.getTime() })) });
   }
 
   // A ticked day's notifications that were already shown leave the shade.

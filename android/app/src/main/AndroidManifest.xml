@@ -26,6 +26,11 @@
 
         </activity>
 
+        <!-- Reminders: the 10-minute delivery window and its backup (ReminderWindow.java). -->
+        <receiver
+            android:name=".ReminderWindow$ReminderWindowReceiver"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
